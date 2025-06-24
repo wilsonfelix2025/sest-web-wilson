@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Correlação.CriarCorrelaçãoPoço
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateWellCorr(CreateWellCorrRequest createWellCorrRequest)
+        public async Task<IActionResult> CreateWellCorr([FromBody] CreateWellCorrRequest createWellCorrRequest)
         {
             var output = await _criarCorrelaçãoPoçoUseCase.Execute(createWellCorrRequest.idPoço, createWellCorrRequest.Nome, createWellCorrRequest.NomeAutor, createWellCorrRequest.ChaveAutor, createWellCorrRequest.Descrição, createWellCorrRequest.Expressão);
             _presenter.Populate(output);

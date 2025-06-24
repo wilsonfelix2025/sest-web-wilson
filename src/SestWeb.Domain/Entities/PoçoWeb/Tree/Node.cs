@@ -18,6 +18,8 @@ namespace SestWeb.Domain.Entities.PoçoWeb.Tree
         public string Name { get; set; }
         public string Url { get; set; }
         public int FilesCount { get; set; }
-        public List<IPoçoWebResponseItem> Children { get; set; } = new List<IPoçoWebResponseItem>();
+        //public List<IPoçoWebResponseItem> Children { get; set; } = new List<IPoçoWebResponseItem>();
+
+        public List<object> Children { get; set; } = new List<object>();
     }
 }

@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Estratigrafia.ObterEstratigrafia
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterEstratigrafia([FromRoute]string id)
+        public async Task<IActionResult> ObterEstratigrafia([FromRoute] string id)
         {
             var output = await _obterEstratigrafiaUseCase.Execute(id);
             _presenter.Populate(output);

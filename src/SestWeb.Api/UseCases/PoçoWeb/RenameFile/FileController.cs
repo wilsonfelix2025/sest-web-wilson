@@ -26,7 +26,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.RenameFile
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> RenameFile(RenameFileRequest request)
+        public async Task<IActionResult> RenameFile([FromBody] RenameFileRequest request)
         {
             var output = await _useCase.Execute(request.Id, request.NewName);
 

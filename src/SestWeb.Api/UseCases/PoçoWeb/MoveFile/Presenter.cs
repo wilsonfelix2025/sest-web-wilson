@@ -15,7 +15,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.MoveFile
             switch (output.Status)
             {
                 case MoveFileStatus.FileMoved:
-                    ViewModel = new OkObjectResult(new { fileName = output.FileName, wellName= output.WellName, status = output.Status, message = output.Mensagem });
+                    ViewModel = new OkObjectResult(new { fileName = output.FileName, wellName = output.WellName, status = output.Status, message = output.Mensagem });
                     break;
                 case MoveFileStatus.FileNotMoved:
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem, status = output.Status });

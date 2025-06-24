@@ -11,7 +11,7 @@ using SestWeb.Domain.Entities.ProfundidadeEntity;
 namespace SestWeb.Domain.Entities.Trajetoria
 {
 
-    internal class PontosTrajetória : PontoDeTrajetóriaFactory, ISupportInitialize
+    public class PontosTrajetória : PontoDeTrajetóriaFactory, ISupportInitialize
     {
         private const double DistanciaEntrePontosParaTrajetóriaVertical = 1;
 
@@ -180,7 +180,7 @@ namespace SestWeb.Domain.Entities.Trajetoria
         public bool TryGetTVDFromMD(double md, out double tvd)
         {
             // temporariamente desativado
-            const bool salvarTabelaDinÂmica = false;
+           // const bool salvarTabelaDinÂmica = false;
 
             if (md > ((Profundidade)_pontos.GetKeyList()[_pontos.Keys.Count - 1]).Valor)
             {
@@ -201,8 +201,8 @@ namespace SestWeb.Domain.Entities.Trajetoria
             }
             else if (CriarPontoPorPm(pmProf.Valor, MétodoDeCálculoDaTrajetória, out PontoDeTrajetória ponto))
             {
-                if (salvarTabelaDinÂmica)
-                    AddToDinamicTable(ponto);
+                //if (salvarTabelaDinÂmica) 
+                //    AddToDinamicTable(ponto);
 
                 tvd = (double)Math.Truncate((decimal)ponto.Pv.Valor * 10000000) / 10000000;
                 //tvd = ponto.Pv.Valor;
@@ -395,7 +395,7 @@ namespace SestWeb.Domain.Entities.Trajetoria
 
         public bool EditarPontoTrajetória(Profundidade pm, double inclinação, double azimute)
         {
-            PontoDeTrajetória ponto;
+           // PontoDeTrajetória ponto;
 
             if (!_pontos.ContainsKey(pm))
                 return false;

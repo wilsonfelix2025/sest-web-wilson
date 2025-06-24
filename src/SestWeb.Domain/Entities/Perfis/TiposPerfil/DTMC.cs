@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private DTMC(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public DTMC(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
         }
 

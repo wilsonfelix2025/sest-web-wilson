@@ -20,7 +20,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Filtros.Litologia
         public TipoCorteEnum? TipoCorte { get; }
         public List<string> Litologias { get; }
 
-        private FiltroLitologia(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, List<string> litologias) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public FiltroLitologia(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, List<string> litologias) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             LimiteInferior = limiteInferior;
             LimiteSuperior = limiteSuperior;

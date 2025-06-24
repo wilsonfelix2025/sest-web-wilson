@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Poço.CriarPoço
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarPoço(CriarPoçoRequest criarPoçoRequest)
+        public async Task<IActionResult> CriarPoço([FromBody] CriarPoçoRequest criarPoçoRequest)
         {
             var output = await _criarPoçoUseCase.Execute(criarPoçoRequest.Nome, criarPoçoRequest.TipoPoço);
             _presenter.Populate(output);

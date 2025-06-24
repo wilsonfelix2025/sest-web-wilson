@@ -20,8 +20,8 @@ namespace SestWeb.Api.UseCases.CargaInicial
         {
             ViewModel = isOK
                 ? new OkObjectResult(new
-                    {Status = "OK", Mensagem = "Banco de dados carregado com sucesso"})
-                : new OkObjectResult(new {Status = "Not OK", Mensagem = "Operação não realizada"});
+                { Status = "OK", Mensagem = "Banco de dados carregado com sucesso" })
+                : new OkObjectResult(new { Status = "Not OK", Mensagem = "Operação não realizada" });
         }
     }
 }

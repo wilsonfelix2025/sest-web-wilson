@@ -39,7 +39,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarArquivo
             var token = Request != null ? Request.Headers["Authorization"].ToString() : string.Empty;
 
             if (request.Extras.ContainsKey("poçoWeb"))
-                request.Extras.Add("token",token);
+                request.Extras.Add("token", token);
 
             var output = await _importarArquivoUseCase.Execute(request.DadosSelecionados, request.CaminhoDoArquivo,
                 listaPerfis, listaLitologias, request.PoçoId, request.CorreçãoMesaRotativa, request.Extras);

@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Poço.RenomearPoço
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });
                     break;
                 default:
-                    ViewModel = new StatusCodeResult((int) HttpStatusCode.InternalServerError);
+                    ViewModel = new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                     break;
             }
         }

@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private AREA_PLASTIFICADA(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public AREA_PLASTIFICADA(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
         }
 

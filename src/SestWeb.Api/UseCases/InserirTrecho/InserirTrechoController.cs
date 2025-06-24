@@ -22,7 +22,7 @@ namespace SestWeb.Api.UseCases.InserirTrecho
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> InserirTrecho(InserirTrechoRequest request)
+        public async Task<IActionResult> InserirTrecho([FromBody] InserirTrechoRequest request)
         {
             Log.Information("Recebendo dados para inserir trecho: " + request);
 
@@ -31,7 +31,7 @@ namespace SestWeb.Api.UseCases.InserirTrecho
             var output = await _useCase.Execute(request.PerfilId, trechoInicialInput);
             Log.Information("Finalizando trecho: " + request + " Output:" + output);
             _presenter.Populate(output);
-            return _presenter.ViewModel; 
+            return _presenter.ViewModel;
         }
 
         private InserirTrechoInput PreencherInput(InserirTrechoRequest request)

@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.EditarC�
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarCálculoPropMec(EditarCalculoPropMecRequest request)
+        public async Task<IActionResult> EditarCálculoPropMec([FromBody] EditarCalculoPropMecRequest request)
         {
             var input = PreencherInput(request);
 
@@ -73,13 +73,13 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.EditarC�
                         CoesãoCorrelação = região.COESA,
                         UCSCorrelação = região.UCS,
                         RESTRCorrelação = região.RESTR,
-                        GrupoLitológico = região.GrupoLitológico                        
+                        GrupoLitológico = região.GrupoLitológico
                     };
 
                     input.Regiões.Add(regiãoInput);
                 }
             }
-                
+
 
             input.Nome = request.Nome;
             input.Correlações = request.Correlações;
@@ -90,7 +90,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.EditarC�
             return input;
         }
 
-        
-        
+
+
     }
 }

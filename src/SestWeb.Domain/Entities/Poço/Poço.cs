@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Poço
 {
     public class Poço : ISupportInitialize
     {
-        private Poço(string id, string nome, TipoPoço tipoPoço)
+        public Poço(string id, string nome, TipoPoço tipoPoço)
         {
             Id = id;
             DadosGerais.Identificação.Nome = nome;
@@ -221,7 +221,7 @@ namespace SestWeb.Domain.Entities.Poço
 
         public void EndInit()
         {
-            int a = 2;
+           // int a = 2;
         }
 
         #endregion

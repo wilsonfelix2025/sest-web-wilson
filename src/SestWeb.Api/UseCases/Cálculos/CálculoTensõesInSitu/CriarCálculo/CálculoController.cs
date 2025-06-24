@@ -27,7 +27,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CriarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarCálculo(CriarCálculoTensõesInSituRequest request)
+        public async Task<IActionResult> CriarCálculo([FromBody] CriarCálculoTensõesInSituRequest request)
         {
             var input = PreencherInput(request);
 

@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private GQUEBRA(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public GQUEBRA(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
         }
 

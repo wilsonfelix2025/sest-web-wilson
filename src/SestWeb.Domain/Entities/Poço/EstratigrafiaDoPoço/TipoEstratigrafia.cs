@@ -7,7 +7,7 @@ namespace SestWeb.Domain.Entities.Poço.EstratigrafiaDoPoço
 {
     public class TipoEstratigrafia : IEquatable<TipoEstratigrafia>
     {
-        private TipoEstratigrafia(int valor, string nome, string tipo)
+        public TipoEstratigrafia(int valor, string nome, string tipo)
         {
             Valor = valor;
             Nome = nome;

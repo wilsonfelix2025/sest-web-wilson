@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Poço.RemoverPoçoApoio
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarPoço([FromRoute]string id, string idPoçoApoio)
+        public async Task<IActionResult> CriarPoço([FromRoute] string id, string idPoçoApoio)
         {
             var output = await _useCase.Execute(id, idPoçoApoio);
             _presenter.Populate(output);

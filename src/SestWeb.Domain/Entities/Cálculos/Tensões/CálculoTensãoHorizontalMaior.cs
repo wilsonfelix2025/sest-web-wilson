@@ -51,7 +51,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Tensões
         public void Calcular(PerfilBase thorMinOriginal, bool depletado, DepleçãoDTO parâmetrosDepleção = null, Dictionary<double, double> profundidadeEValorThorMinSemDepleção = null)
         {
             double profundidadeInicial = 0.0;
-            PerfilBase perfil;
+            //CálculoTensãoHorizontalMaior.cs PerfilBase perfil;
             switch (Geometria.CategoriaPoço)
             {
                 case CategoriaPoço.OffShore:

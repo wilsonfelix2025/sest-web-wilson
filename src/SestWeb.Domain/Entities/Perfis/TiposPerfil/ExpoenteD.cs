@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private ExpoenteD(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public ExpoenteD(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
         }
 

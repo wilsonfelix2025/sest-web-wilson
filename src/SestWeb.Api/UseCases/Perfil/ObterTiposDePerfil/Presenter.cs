@@ -21,7 +21,7 @@ namespace SestWeb.Api.UseCases.Perfil.ObterTiposDePerfil
             {
                 case ObterTiposDePerfilStatus.TiposDePerfilObtido:
                     ViewModel = new OkObjectResult(new { mensagem = output.Mensagem, tiposDePerfil = output.TiposDePerfil });
-                    break;                
+                    break;
                 case ObterTiposDePerfilStatus.TiposDePerfilNãoObtido:
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });
                     break;

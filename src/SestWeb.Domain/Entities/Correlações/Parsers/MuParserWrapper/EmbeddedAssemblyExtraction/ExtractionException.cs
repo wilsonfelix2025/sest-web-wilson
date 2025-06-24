@@ -4,7 +4,7 @@ namespace SestWeb.Domain.Entities.Correlações.Parsers.MuParserWrapper.Embedded
 {
     public class ExtractionException : Exception
     {
-        internal ExtractionException(string message) : base(message)
+        public ExtractionException(string message) : base(message)
         {
         }
     }

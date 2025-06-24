@@ -1,0 +1,89 @@
+stages:
+  - test
+  - quality
+  - build
+  - release
+  - deploy
+
+variables:
+  NODE_VERSION: "20.19.2"
+  ANGULAR_DIR: "src/SestWeb.Api/ClientApp"
+  API_PROJECT: "src/SestWeb.Api"
+
+cache:
+  key:
+    files:
+      - $ANGULAR_DIR/package-lock.json
+  paths:
+    - $ANGULAR_DIR/node_modules/
+    - $ANGULAR_DIR/.npm/
+
+# test:
+#   stage: test
+#   image: mcr.microsoft.com/dotnet/sdk:8.0
+#   allow_failure: true
+#   script:
+#     - dotnet test SestWeb.sln --logger "trx;LogFileName=TestResults.trx"
+#   artifacts:
+#     when: always
+#     paths:
+#       - tests/**/TestResults/TestResults.trx
+#     reports:
+#       junit: tests/SestWeb.Domain.Tests/TestResults/TestResults.trx
+
+# Não está configurado a análise do DOTNET 
+# sonarqube-check:
+#   stage: quality
+#   image:
+#     name: sonarsource/sonar-scanner-cli:latest
+#     entrypoint: [""]
+#   before_script:
+#     - printenv
+#   script:
+#     - sonar-scanner -Dsonar.projectKey=$SONAR_PROJECT_KEY -Dsonar.sources=. -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
+
+build:
+  stage: build
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  before_script:
+    - apt-get update && apt-get install -y curl xz-utils
+    - curl -fsSL https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz | tar -xJ -C /usr/local --strip-components=1
+  script:
+    - export NODE_OPTIONS=--openssl-legacy-provider
+    - dotnet publish $API_PROJECT -c Release -o build
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1h
+
+
+release:
+  stage: release
+  image: docker:28  
+  dependencies:
+    - build 
+  before_script:
+    - ls
+    - pwd 
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login http://139.82.116.46:5001 -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build -t sestweb:1.0 .
+    - docker tag sestweb:1.0 139.82.116.46:5001/gtep/cnooc/sestweb/sestweb:1.1
+    - docker push 139.82.116.46:5001/gtep/cnooc/sestweb/sestweb:1.0
+
+deploy:
+  stage: deploy
+  image: dtzar/helm-kubectl:3.14.0
+  before_script:
+    - echo "$KUBE_CA_PEM" > ca.pem
+    - kubectl config set-cluster k3s-cluster --server="$KUBE_URL" --certificate-authority=ca.pem --embed-certs=true
+    - kubectl config set-credentials gitlab --token="$KUBE_TOKEN"
+    - kubectl config set-context gitlab-context --cluster=k3s-cluster --user=gitlab --namespace="$KUBE_NAMESPACE"
+    - kubectl config use-context gitlab-context
+  script:
+    - echo "Conectado ao cluster. Aplicando manifestos Kubernetes..."
+    - kubectl apply -f k8s/deployment.yaml
+    - kubectl apply -f k8s/service.yaml
+    - kubectl apply -f k8s/ingress.yaml
+    - echo "Listando pods:"
+    - kubectl get pods

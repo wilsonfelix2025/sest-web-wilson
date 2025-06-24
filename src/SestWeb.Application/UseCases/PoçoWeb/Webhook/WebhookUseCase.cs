@@ -181,7 +181,7 @@ namespace SestWeb.Application.UseCases.PoçoWeb.Webhook
         }
 
         // Observar a necessidade de lidar com conflitos de entidades quando estiver movendo/renomeando, especialmente de entidades filhas.
-        private async Task HandleFileRevisionCreated(string json)
+        private Task HandleFileRevisionCreated(string json)
         {
             throw new NotImplementedException();
         }

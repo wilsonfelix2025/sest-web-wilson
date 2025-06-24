@@ -29,7 +29,7 @@ namespace SestWeb.Api.UseCases.Perfil.ObterPerfisPorTipo
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterPerfisPorTipo(ObterPerfisPorTipoRequest request)
+        public async Task<IActionResult> ObterPerfisPorTipo([FromBody] ObterPerfisPorTipoRequest request)
         {
             var output = await _obterPerfisPorTipoUseCase.Execute(request.IdPoço, request.Mnemônico);
             _presenter.Populate(output);

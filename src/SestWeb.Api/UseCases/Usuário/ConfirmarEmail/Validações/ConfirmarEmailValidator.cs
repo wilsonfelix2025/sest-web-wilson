@@ -2,7 +2,7 @@
 
 namespace SestWeb.Api.UseCases.Usuário.ConfirmarEmail.Validações
 {
-    public class ConfirmarEmailValidator: AbstractValidator<ConfirmarEmailRequest>
+    public class ConfirmarEmailValidator : AbstractValidator<ConfirmarEmailRequest>
     {
         public ConfirmarEmailValidator()
         {

@@ -31,7 +31,7 @@ namespace SestWeb.Api.UseCases.Sapatas.AtualizarSapatas
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AtualizarSapatas([FromRoute]string id, [FromBody] AtualizarSapatasRequest request)
+        public async Task<IActionResult> AtualizarSapatas([FromRoute] string id, [FromBody] AtualizarSapatasRequest request)
         {
             var input = new AtualizarSapatasInput(request.ProfundidadeReferência, request.Sapatas);
             var output = await _atualizarSapatasUseCase.Execute(id, input);

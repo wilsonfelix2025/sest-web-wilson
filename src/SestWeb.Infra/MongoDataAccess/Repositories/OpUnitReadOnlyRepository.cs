@@ -8,7 +8,7 @@ using System.Linq;
 
 namespace SestWeb.Infra.MongoDataAccess.Repositories
 {
-    internal class OpUnitReadOnlyRepository : IOpUnitReadOnlyRepository
+    public class OpUnitReadOnlyRepository : IOpUnitReadOnlyRepository
     {
         private readonly Context _context;
 

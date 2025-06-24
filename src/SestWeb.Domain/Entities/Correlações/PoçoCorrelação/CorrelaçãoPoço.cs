@@ -10,7 +10,7 @@ namespace SestWeb.Domain.Entities.Correlações.PoçoCorrelação
     /// </summary>
     public class CorrelaçãoPoço : ICorrelaçãoPoço
     {
-        private CorrelaçãoPoço(string idPoço, ICorrelação correlação)
+        public CorrelaçãoPoço(string idPoço, ICorrelação correlação)
         {
             IdPoço = idPoço;
             Correlação = correlação;

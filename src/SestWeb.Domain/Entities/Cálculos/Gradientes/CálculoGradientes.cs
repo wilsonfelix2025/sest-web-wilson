@@ -28,7 +28,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Gradientes
         public List<InformaçãoDTO> Informações { get; private set; } = new List<InformaçãoDTO>();
         #region Constructor
 
-        private CálculoGradientes(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, DadosMalha dadosMalha, EntradasColapsosDTO entradasColapsos) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public CálculoGradientes(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, DadosMalha dadosMalha, EntradasColapsosDTO entradasColapsos) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             Dadosmalha = dadosMalha;
             EntradaColapsos = entradasColapsos;

@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.CriarRel
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateWellRelationship(CreateWellRelationshipRequest createWellRelationshipRequest)
+        public async Task<IActionResult> CreateWellRelationship([FromBody] CreateWellRelationshipRequest createWellRelationshipRequest)
         {
             var output = await _criarRelacionamentoCorrsPropMecPoçoUseCase.Execute(createWellRelationshipRequest.IdPoço, createWellRelationshipRequest.GrupoLitológico, createWellRelationshipRequest.NomeAutor, createWellRelationshipRequest.ChaveAutor,
                 createWellRelationshipRequest.CorrUcs, createWellRelationshipRequest.CorrCoesa, createWellRelationshipRequest.CorrAngat, createWellRelationshipRequest.CorrRestr);

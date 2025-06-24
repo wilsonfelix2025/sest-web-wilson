@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Correlação.ObterTodasCorrelações
 
         public string Nome { get; }
 
-        public string  Descrição { get; }
+        public string Descrição { get; }
 
         public string NomeAutor { get; }
 

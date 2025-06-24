@@ -8,7 +8,7 @@ namespace SestWeb.Domain.Entities.Correlações.VariáveisCorrelação
 {
     public class Variáveis : Variables, IVariáveis
     {
-        private Variáveis(string expressão) : base(expressão) { }
+        public Variáveis(string expressão) : base(expressão) { }
 
         #region Methods
 

@@ -19,7 +19,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private GSOBR(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public GSOBR(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
             EstiloVisual = new EstiloVisual("#008800", 1.0, EstiloLinha.Solid, TipoMarcador.Nenhum, "Transparent");
         }

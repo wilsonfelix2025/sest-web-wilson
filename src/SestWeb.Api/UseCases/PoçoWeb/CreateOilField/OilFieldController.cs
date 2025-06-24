@@ -28,9 +28,10 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateOilField
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateOilField(OilFieldRequest request)
+        public async Task<IActionResult> CreateOilField([FromBody] OilFieldRequest request)
         {
-            if (request.Url == null) {
+            if (request.Url == null)
+            {
                 // criar no poco web e pegar os dados
             }
             var output = await _useCase.Execute(request.Name, request.Url, request.opUnitId);

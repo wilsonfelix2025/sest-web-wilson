@@ -39,6 +39,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }
@@ -68,6 +69,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -92,6 +94,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -119,6 +122,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }
@@ -197,6 +201,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }

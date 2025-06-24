@@ -28,7 +28,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateFile
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateFile(FileRequest request)
+        public async Task<IActionResult> CreateFile([FromBody] FileRequest request)
         {
             CreateFileOutput output = await _useCase.Execute(Request.Headers["Authorization"].ToString(), request.Name, request.WellId, request.Description, request.FileType);
 

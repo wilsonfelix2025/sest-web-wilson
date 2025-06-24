@@ -25,7 +25,7 @@ namespace SestWeb.Api.UseCases.BaixarRelatório
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> BaixarRelatório(BaixarRelatórioRequest request)
+        public async Task<IActionResult> BaixarRelatório([FromBody] BaixarRelatórioRequest request)
         {
             var input = PreencherInput(request);
 

@@ -28,7 +28,7 @@ namespace SestWeb.Api.UseCases.Estratigrafia.RemoverItemEstratigrafia
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> RemoverItemEstratigrafia([FromRoute]string id, [FromBody]RemoverItemEstratigrafiaRequest request)
+        public async Task<IActionResult> RemoverItemEstratigrafia([FromRoute] string id, [FromBody] RemoverItemEstratigrafiaRequest request)
         {
             var output = await _removerItemEstratigrafiaUseCase.Execute(id, request.Tipo, request.Pm);
             _presenter.Populate(output);

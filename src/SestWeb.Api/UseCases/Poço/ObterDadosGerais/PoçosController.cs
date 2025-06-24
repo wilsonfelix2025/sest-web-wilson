@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Poço.ObterDadosGerais
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterDadosGerais([FromRoute]string id)
+        public async Task<IActionResult> ObterDadosGerais([FromRoute] string id)
         {
             var output = await _obterDadosGeraisUseCase.Execute(id);
             _presenter.Populate(output);

@@ -6,7 +6,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CriarCálculo
 {
     public class Presenter
     {
-        public IActionResult ViewModel { get; private set; } 
+        public IActionResult ViewModel { get; private set; }
 
         internal void Populate(CriarCálculoTensõesInSituOutput output)
         {

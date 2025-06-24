@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoGradientes.CriarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarCálculo(CriarCálculoGradientesRequest request)
+        public async Task<IActionResult> CriarCálculo([FromBody] CriarCálculoGradientesRequest request)
         {
             var input = PreencherInput(request);
 

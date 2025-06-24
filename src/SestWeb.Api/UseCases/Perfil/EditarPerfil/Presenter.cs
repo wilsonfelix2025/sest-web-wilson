@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Perfil.EditarPerfil
                     ViewModel = new OkObjectResult(new { mensagem = output.Mensagem, perfil = output.Perfil, output.PerfisAlterados });
                     break;
                 case EditarPerfilStatus.PerfilNãoEncontrado:
-                    ViewModel = new NotFoundObjectResult(new {mensagem = output.Mensagem});
+                    ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case EditarPerfilStatus.PerfilNãoEditado:
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });

@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.CriarCá
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarCálculoPropMec(CriarCalculoPropMecRequest request)
+        public async Task<IActionResult> CriarCálculoPropMec([FromBody] CriarCalculoPropMecRequest request)
         {
             var input = PreencherInput(request);
 
@@ -66,9 +66,9 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.CriarCá
 
                 foreach (var região in request.Regiões)
                 {
-                    if ((região.ANGAT == null || string.IsNullOrEmpty(região.ANGAT)) 
-                        && (região.COESA == null || string.IsNullOrWhiteSpace(região.COESA)) 
-                        && (região.RESTR == null || string.IsNullOrWhiteSpace(região.RESTR)) 
+                    if ((região.ANGAT == null || string.IsNullOrEmpty(região.ANGAT))
+                        && (região.COESA == null || string.IsNullOrWhiteSpace(região.COESA))
+                        && (região.RESTR == null || string.IsNullOrWhiteSpace(região.RESTR))
                         && (região.UCS == null || string.IsNullOrWhiteSpace(região.UCS)))
                         continue;
 
@@ -79,13 +79,13 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.CriarCá
                         UCSCorrelação = região.UCS,
                         RESTRCorrelação = região.RESTR,
                         BIOTCorrelação = região.BIOT,
-                        GrupoLitológico = região.GrupoLitológico                        
+                        GrupoLitológico = região.GrupoLitológico
                     };
 
                     input.Regiões.Add(regiãoInput);
                 }
             }
-                
+
 
             input.Nome = request.Nome;
             input.Correlações = request.Correlações;
@@ -95,7 +95,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.CriarCá
             return input;
         }
 
-        
-        
+
+
     }
 }

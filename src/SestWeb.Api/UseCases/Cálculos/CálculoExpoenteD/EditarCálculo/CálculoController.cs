@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoExpoenteD.EditarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarCálculo(EditarCálculoExpoenteDRequest request)
+        public async Task<IActionResult> EditarCálculo([FromBody] EditarCálculoExpoenteDRequest request)
         {
             var input = PreencherInput(request);
 

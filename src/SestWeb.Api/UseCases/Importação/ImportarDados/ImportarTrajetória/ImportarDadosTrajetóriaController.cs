@@ -31,7 +31,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ImportarDadosTrajetoria(ImportarDadosTrajetóriaRequest request)
+        public async Task<IActionResult> ImportarDadosTrajetoria([FromBody] ImportarDadosTrajetóriaRequest request)
         {
             Log.Information("Recebendo importação de dados de trajetória: " + request);
 
@@ -54,7 +54,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
 
             foreach (var ponto in listaReqDistinct)
             {
-                if (string.IsNullOrWhiteSpace(ponto.Inclinacao) 
+                if (string.IsNullOrWhiteSpace(ponto.Inclinacao)
                     && string.IsNullOrWhiteSpace(ponto.Azimute)
                     && string.IsNullOrWhiteSpace(ponto.PM))
                     break;

@@ -10,7 +10,7 @@ using Newtonsoft.Json;
 
 namespace SestWeb.Application.UseCases.PoçoUseCases.ObterPoço
 {
-    internal class ObterPoçoUseCase : IObterPoçoUseCase
+    public class ObterPoçoUseCase : IObterPoçoUseCase
     {
         private readonly IPoçoReadOnlyRepository _poçoReadOnlyRepository;
         private readonly IFileReadOnlyRepository _fileReadOnlyRepository;

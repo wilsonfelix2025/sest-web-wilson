@@ -15,21 +15,29 @@ namespace SestWeb.Domain.Entities.RegistrosEventos
         public Profundidade Pv { get; private set; }
         #endregion
 
-        public PontoRegistroEvento(double pm, double pv, IConversorProfundidade conversorProfundidade)
+        public PontoRegistroEvento(double? pm, double? pv, IConversorProfundidade conversorProfundidade)
         {
             _conversorProfundidade = conversorProfundidade;
-            Pv = new Profundidade(pv);
-            Pm = new Profundidade(pm);
 
-            if (pm == null || Math.Abs(pm) < 0.0099)
+            if (pm == null || Math.Abs(pm.Value) < 0.0099)
             {
                 TryGetPm();
             }
-            else if (pv == null || Math.Abs(pv) < 0.0099)
+            else
+            {
+                Pm = new Profundidade(pm.Value);
+            }
+
+            if (pv == null || Math.Abs(pv.Value) < 0.0099)
             {
                 TryGetPv();
             }
+            else
+            {
+                Pv = new Profundidade(pv.Value);
+            }
         }
+
 
         #region Methods
 

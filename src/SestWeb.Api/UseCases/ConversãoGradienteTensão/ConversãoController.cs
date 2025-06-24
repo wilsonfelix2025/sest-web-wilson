@@ -25,7 +25,7 @@ namespace SestWeb.Api.UseCases.ConversãoGradienteTensão
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Converter(ConversãoRequest request)
+        public async Task<IActionResult> Converter([FromBody] ConversãoRequest request)
         {
             var input = PreencherInput(request);
 
@@ -40,7 +40,7 @@ namespace SestWeb.Api.UseCases.ConversãoGradienteTensão
             var input = new ConversãoInput
             {
                 IdPerfil = request.IdPerfil,
-                TipoConversão = PreencherCritério(request.TipoConversão),             
+                TipoConversão = PreencherCritério(request.TipoConversão),
             };
 
             return input;

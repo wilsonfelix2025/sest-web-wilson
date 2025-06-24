@@ -23,6 +23,7 @@ bld/
 [Bb]in/
 [Oo]bj/
 [Ll]og/
+build
 
 # Visual Studio 2015 cache/options directory
 .vs/
@@ -286,5 +287,7 @@ __pycache__/
 *.btm.cs
 *.odx.cs
 *.xsd.cs
-src/SestWeb.Api/ClientApp/package.json
-src/SestWeb.Api/ClientApp/package-lock.json
+
+
+# Angular
+*.angular

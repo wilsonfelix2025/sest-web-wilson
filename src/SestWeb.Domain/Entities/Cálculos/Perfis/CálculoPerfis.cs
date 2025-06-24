@@ -25,7 +25,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Perfis
     {
         #region Constructor
 
-        private CálculoPerfis(string nome, IList<ICorrelação> listaCorrelação, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, IList<VariávelDTO> variáveis, IList<TrechoCálculo> trechos, ICorrelaçãoFactory correlaçãoFactory, Geometria geometria, DadosGerais dadosGerais, List<TrechoDTO> trechosFront, string correlaçãoDoCálculo) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public CálculoPerfis(string nome, IList<ICorrelação> listaCorrelação, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, IList<VariávelDTO> variáveis, IList<TrechoCálculo> trechos, ICorrelaçãoFactory correlaçãoFactory, Geometria geometria, DadosGerais dadosGerais, List<TrechoDTO> trechosFront, string correlaçãoDoCálculo) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             CorrelaçãoDoCálculo = correlaçãoDoCálculo;
             ListaCorrelação = listaCorrelação;

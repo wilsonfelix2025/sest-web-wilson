@@ -25,7 +25,7 @@ namespace SestWeb.Api.UseCases.ExportarRegistros
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> ExportarArquivo(ExportarRegistrosRequest request)
+        public async Task<IActionResult> ExportarArquivo([FromBody] ExportarRegistrosRequest request)
         {
             var input = PreencherInput(request);
 

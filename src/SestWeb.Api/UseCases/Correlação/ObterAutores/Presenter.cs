@@ -28,16 +28,16 @@ namespace SestWeb.Api.UseCases.Correlação.ObterAutores
                     ViewModel = new OkObjectResult(viewModels);
                     break;
                 case ObterAutoresCorrelaçõesStatus.AutoresNãoObtidos:
-                    ViewModel = new BadRequestObjectResult(new {mensagem = output.Mensagem});
+                    ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case ObterAutoresCorrelaçõesStatus.AutoresNãoEncontrados:
-                    ViewModel = new NotFoundObjectResult(new {mensagem = output.Mensagem});
+                    ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case ObterAutoresCorrelaçõesStatus.PoçoNãoEncontrado:
                     ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 default:
-                    ViewModel = new StatusCodeResult((int) HttpStatusCode.InternalServerError);
+                    ViewModel = new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                     break;
             }
         }

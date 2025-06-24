@@ -65,10 +65,11 @@ namespace SestWeb.Application.UseCases.CálculosUseCase.CálculoPropriedadesMec�
             return allRels;
         }
 
-        private async Task ResetGerenciadorUcsCoesaAngat(string idPoço)
+        private Task ResetGerenciadorUcsCoesaAngat(string idPoço)
         {
             var relationships = GetAllRelationships(idPoço);
             GerenciadorUcsCoesaAngat.Reset(relationships.Result.ToList());
+            return Task.CompletedTask;
         }
     }
 }

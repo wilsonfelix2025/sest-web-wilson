@@ -12,7 +12,7 @@ namespace SestWeb.Application.Validadores
         {
             _poçoRepository = poçoRepository;
 
-            RuleFor(p => p.DadosGerais.Identificação.Nome).Custom(async (nome, context) =>
+            RuleFor(p => p.DadosGerais.Identificação.Nome).Custom( (nome, context) =>
             {
                 // TODO: Verificar lógica de existir essa regra
                 //var existePoçoComMesmoNome = await _poçoRepository.ExistePoçoComMesmoNome(nome);

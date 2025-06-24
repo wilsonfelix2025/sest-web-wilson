@@ -171,8 +171,9 @@ namespace SestWeb.Domain.Entities.Cálculos.Composto
                     }
                 }
             }
-            catch (Exception exception)
+            catch (Exception e)
             {
+                Console.WriteLine("Erro: " + e);
                 throw;
             }
         }

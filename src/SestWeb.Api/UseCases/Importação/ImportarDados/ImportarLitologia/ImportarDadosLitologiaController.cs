@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados.ImportarLitologia
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ImportarDadosLitologia(ImportarDadosLitologiaRequest request)
+        public async Task<IActionResult> ImportarDadosLitologia([FromBody] ImportarDadosLitologiaRequest request)
         {
             Log.Information("Recebendo importação de dados de litologia: " + request);
 

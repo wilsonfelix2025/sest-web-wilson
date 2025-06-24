@@ -8,7 +8,7 @@ namespace SestWeb.Domain.Entities.Cálculos.PropriedadesMecânicas.Correlações
     /// </summary>
     public class RelacionamentoPropMecPoço : IRelacionamentoPropMecPoço
     {
-        private RelacionamentoPropMecPoço(string idPoço, RelacionamentoUcsCoesaAngatPorGrupoLitológico relacionamentoPropMec)
+        public RelacionamentoPropMecPoço(string idPoço, RelacionamentoUcsCoesaAngatPorGrupoLitológico relacionamentoPropMec)
         {
             IdPoço = idPoço;
             RelacionamentoPropMec = relacionamentoPropMec;

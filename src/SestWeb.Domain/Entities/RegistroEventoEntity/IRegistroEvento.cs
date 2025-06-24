@@ -24,7 +24,8 @@ namespace SestWeb.Domain.Entities.RegistrosEventos
         IReadOnlyList<TrechoRegistroEvento> Trechos { get; }
 
         void ResetTrechos();
-        void AddTrecho(double pmTopo, double pmBase, double pvTopo, double pvBase, string comentário, IConversorProfundidade conversorProfundidade);
+        void AddTrecho(double? pmTopo, double? pmBase, double? pvTopo, double? pvBase, string comentário, IConversorProfundidade conversorProfundidade);
+        
         void AddTrecho(double pm, double pv, double valor, string comentário, IConversorProfundidade conversorProfundidade);
         void SetEstiloVisual(string marcador, string corDoMarcador, string contornoDoMarcador);
 

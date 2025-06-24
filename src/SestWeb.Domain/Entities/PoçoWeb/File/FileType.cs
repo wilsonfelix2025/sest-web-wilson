@@ -1,14 +1,16 @@
-﻿using System.ComponentModel;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace SestWeb.Domain.Entities.PoçoWeb.File
 {
     public enum FileType
     {
-        [DisplayName("sesttr.project")]
+        [Display(Name = "sesttr.project")]
         SestTR_Project = 0,
-        [DisplayName("sesttr.monitoring")]
+
+        [Display(Name = "sesttr.monitoring")]
         SestTR_Monitoring = 1,
-        [DisplayName("sesttr.retroanalysis")]
+
+        [Display(Name = "sesttr.retroanalysis")]
         SestTR_Retroanalysis = 2
     }
 }

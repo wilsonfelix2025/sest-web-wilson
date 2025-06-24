@@ -123,15 +123,16 @@ namespace SestWeb.Domain.Entities.ProfundidadeEntity
 
         public static void Map()
         {
-            if (!BsonClassMap.IsClassMapRegistered(typeof(Profundidade)))
+            if (BsonClassMap.IsClassMapRegistered(typeof(Profundidade)))
+                return;
+
+            BsonClassMap.RegisterClassMap<Profundidade>(profundidade =>
             {
-                BsonClassMap.RegisterClassMap<Profundidade>(profundidade =>
-                {
-                    profundidade.AutoMap();
-                    profundidade.MapMember(prof => prof.Valor);
-                });
-            }
+                profundidade.MapCreator(p => new Profundidade(p.Valor));
+                profundidade.MapMember(p => p.Valor);
+            });
         }
+
 
         #endregion
     }

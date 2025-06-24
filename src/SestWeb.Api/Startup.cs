@@ -5,13 +5,10 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.IO;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.SpaServices.AngularCli;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json.Linq;
 using SestWeb.Api.Filters;
-using Swashbuckle.AspNetCore.Swagger;
 using SestWeb.Infra.MongoDataAccess.Entities;
 using System;
 using System.Collections.Generic;
@@ -19,30 +16,29 @@ using System.Linq;
 using System.Threading.Tasks;
 using AspNetCore.Identity.Mongo;
 using Microsoft.AspNetCore.Identity;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 using Microsoft.AspNetCore.Authentication.OAuth;
 using Microsoft.AspNetCore.Http;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Text.Json.Serialization;
+using System.Text.Json;
+using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.SpaServices.AngularCli;
+using Microsoft.Extensions.Hosting;
 
 namespace SestWeb.Api
 {
     public class Startup
     {
         public IConfiguration Configuration { get; }
-        private IHostingEnvironment CurrentEnvironment { get; }
+        private IWebHostEnvironment CurrentEnvironment { get; }
 
-        public Startup(IConfiguration configuration, IHostingEnvironment env)
+        public Startup(IConfiguration configuration, IWebHostEnvironment env)
         {
             Configuration = configuration;
             CurrentEnvironment = env;
         }
 
-        /// <summary>
-        /// This method gets called by the runtime. Use this method to add services to the container.
-        /// </summary>
-        /// <param name="services"></param>
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddIdentityMongoDbProvider<ApplicationUser, ApplicationRole>(options =>
@@ -53,20 +49,39 @@ namespace SestWeb.Api
                 options.Password.RequireNonAlphanumeric = true;
                 options.Password.RequireDigit = true;
                 options.SignIn.RequireConfirmedEmail = false;
-            }, mongoIdentityOptions => { mongoIdentityOptions.ConnectionString = GetDbConnectionString(); });
+            }, mongoIdentityOptions =>
+            {
+                mongoIdentityOptions.ConnectionString = GetDbConnectionString();
+            });
 
             services.AddResponseCompression();
 
-            services.AddMvc(options => { options.Filters.Add(typeof(ValidateModelAttribute)); })
-                .AddFluentValidation(fvc => fvc.RegisterValidatorsFromAssemblyContaining<Startup>())
-                .AddJsonOptions(jsonOptions =>
-                {
-                    jsonOptions.SerializerSettings.Converters.Add(new StringEnumConverter());
-                    jsonOptions.SerializerSettings.NullValueHandling = NullValueHandling.Ignore;
-                })
-                .SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+            services.AddControllers(options =>
+            {
+                options.Filters.Add(typeof(ValidateModelAttribute));
+            })
+            .AddFluentValidation(fvc => fvc.RegisterValidatorsFromAssemblyContaining<Startup>())
+<<<<<<< HEAD
+            .AddJsonOptions(jsonOptions =>
+            {
+                jsonOptions.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+                jsonOptions.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+=======
+            //.AddJsonOptions(jsonOptions =>
+            //{
+            //    jsonOptions.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+            //    jsonOptions.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
 
-            // In production, the Angular files will be served from this directory
+            //});
+            .AddNewtonsoftJson(jsonOptions =>
+            {
+                jsonOptions.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore;
+                jsonOptions.SerializerSettings.MissingMemberHandling = Newtonsoft.Json.MissingMemberHandling.Ignore;
+                jsonOptions.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+                jsonOptions.SerializerSettings.Converters.Add(new Newtonsoft.Json.Converters.StringEnumConverter());
+>>>>>>> projeto-dotnet-8-v1
+            });
+
             services.AddSpaStaticFiles(configuration =>
             {
                 configuration.RootPath = "ClientApp/dist";
@@ -74,10 +89,13 @@ namespace SestWeb.Api
 
             services.AddCors(options =>
             {
-                options.AddPolicy("CorsPolicy",
-                    builder => builder.SetIsOriginAllowed(_ =>true)
-                        .AllowAnyMethod()
-                        .AllowAnyHeader());
+                options.AddPolicy("DevCorsPolicy", builder =>
+                {
+                    builder
+                        .SetIsOriginAllowed(_ => true)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
             });
 
             services.AddAuthentication(x =>
@@ -86,8 +104,8 @@ namespace SestWeb.Api
                 x.DefaultScheme = JwtBearerDefaults.AuthenticationScheme;
                 x.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
             })
-            .AddCookie()            
-            .AddOAuth("PoÁoweb", options =>
+            .AddCookie()
+            .AddOAuth("Pocoweb", options =>
             {
                 options.ClientId = Configuration.GetValue<string>("Pocoweb:ClientId");
                 options.ClientSecret = Configuration.GetValue<string>("Pocoweb:ClientSecret");
@@ -108,50 +126,66 @@ namespace SestWeb.Api
                         var response = await context.Backchannel.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, context.HttpContext.RequestAborted);
                         response.EnsureSuccessStatusCode();
 
-                        var user = JObject.Parse(await response.Content.ReadAsStringAsync());
-
-                        context.RunClaimActions(user);
+                        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                        context.RunClaimActions(document.RootElement);
                     }
                 };
             });
 
-            // Register the Swagger generator, defining 1 or more Swagger documents
             services.AddSwaggerGen(options =>
             {
-                options.DescribeAllEnumsAsStrings();
                 options.IncludeXmlComments(Path.ChangeExtension(typeof(Startup).Assembly.Location, "xml"));
-                options.SwaggerDoc("v1", new Info
+
+                options.SwaggerDoc("v1", new OpenApiInfo
                 {
                     Version = "v1",
                     Title = "Sest Web API",
-                    Description = "API de execuÁ„o de operaÁıes voltadas para estabilidade de poÁos",
+                    Description = "API de execu√ß√£o de opera√ß√µes voltadas para estabilidade de po√ßos"
                 });
+
                 options.CustomSchemaIds(x => x.FullName);
-                options.AddFluentValidationRules();
+<<<<<<< HEAD
+=======
 
-                options.AddSecurityDefinition("Bearer", new ApiKeyScheme
+>>>>>>> projeto-dotnet-8-v1
+
+                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
-                    Description =
-                        "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
+                    Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
                     Name = "Authorization",
-                    In = "header",
-                    Type = "apiKey"
+                    In = ParameterLocation.Header,
+                    Type = SecuritySchemeType.ApiKey,
+                    Scheme = "Bearer"
                 });
 
-                options.AddSecurityRequirement(new Dictionary<string, IEnumerable<string>>()
+                options.AddSecurityRequirement(new OpenApiSecurityRequirement
                 {
-                    { "Bearer", Array.Empty<string>() }
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Id = "Bearer",
+                                Type = ReferenceType.SecurityScheme
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
                 });
             });
+
+<<<<<<< HEAD
+            // ‚úÖ Chamada para registrar os mapeamentos do MongoDB
+            RegistrarMapeamentosMongo();
+=======
+            // Para o swagger suportar Newtonsoft.json
+            services.AddSwaggerGenNewtonsoftSupport();
+>>>>>>> projeto-dotnet-8-v1
         }
 
-        /// <summary>
-        /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        /// </summary>
-        /// <param name="app"></param>
-        /// <param name="env"></param>
-        /// <param name="services"></param>
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env, IServiceProvider services)
+
+
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IServiceProvider services)
         {
             if (env.IsDevelopment())
             {
@@ -167,33 +201,28 @@ namespace SestWeb.Api
             app.UseStaticFiles();
             app.UseSpaStaticFiles();
 
-            // app.UseResponseCompression deve ser chamado antes app.UseMvc.
+            app.UseRouting();
+
+            app.UseCors("DevCorsPolicy");
             app.UseResponseCompression();
-            app.UseMvc();
+
             app.UseAuthentication();
+            app.UseAuthorization();
 
-            app.UseCors("CorsPolicy");
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapControllers();
+            });
 
-            // Enable middleware to serve generated Swagger as a JSON endpoint.
             app.UseSwagger();
-            // Enable middleware to serve swagger-ui (HTML, JS, CSS, etc.), specifying the Swagger JSON endpoint.
             app.UseSwaggerUI(c =>
             {
-                if (env.IsProduction())
-                {
-                    c.SwaggerEndpoint("/sestweb/swagger/v1/swagger.json", "API Vers„o 1.0");
-                }
-                else
-                {
-                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Vers„o 1.0");
-                }
+                var endpoint = env.IsProduction() ? "/gtep/swagger/v1/swagger.json" : "/swagger/v1/swagger.json";
+                c.SwaggerEndpoint(endpoint, "API Vers√£o 1.0");
             });
 
             app.UseSpa(spa =>
             {
-                // To learn more about options for serving an Angular SPA from ASP.NET Core,
-                // see https://go.microsoft.com/fwlink/?linkid=864501
-
                 spa.Options.SourcePath = "ClientApp";
 
                 if (env.IsDevelopment())
@@ -205,10 +234,6 @@ namespace SestWeb.Api
             InitMainUser(services).GetAwaiter().GetResult();
         }
 
-        /// <summary>
-        /// ConfiguraÁ„o do container de IoC AutoFac
-        /// </summary>
-        /// <param name="builder"></param>
         public void ConfigureContainer(ContainerBuilder builder)
         {
             builder.RegisterModule(new ConfigurationModule(Configuration));
@@ -245,17 +270,26 @@ namespace SestWeb.Api
             var json = JObject.Parse(jsonString);
 
             var properties = json["modules"]
-                .Where(x => x["properties"]?["ConnectionString"] != null && x["properties"]?["DatabaseName"] != null).Select(t => t["properties"]).SingleOrDefault();
+                .Where(x => x["properties"]?["ConnectionString"] != null && x["properties"]?["DatabaseName"] != null)
+                .Select(t => t["properties"]).SingleOrDefault();
 
             if (properties == null)
             {
-                throw new ArgumentException("InformaÁıes de conex„o com banco de dados n„o fornecido no arquivo autofac.");
+                throw new ArgumentException("Informa√ß√µes de conex√£o com banco de dados n√£o fornecidas no arquivo autofac.");
             }
 
             var connectionString = properties["ConnectionString"].ToString();
             var databaseName = properties["DatabaseName"].ToString();
 
             return $"{connectionString}/{databaseName}";
+        }
+
+        // ‚úÖ Novo m√©todo auxiliar para registrar mapeamentos
+        private void RegistrarMapeamentosMongo()
+        {
+            SestWeb.Domain.Entities.Trajetoria.PontoDeTrajet√≥ria.Map();
+            SestWeb.Domain.Entities.Trajetoria.PontosTrajet√≥ria.Map();
+            SestWeb.Domain.Entities.Trajetoria.Trajet√≥ria.Map();
         }
     }
 }

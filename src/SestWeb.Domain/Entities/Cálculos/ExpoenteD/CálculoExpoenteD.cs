@@ -22,7 +22,7 @@ namespace SestWeb.Domain.Entities.Cálculos.ExpoenteD
     {
         #region Constructor
 
-        private CálculoExpoenteD(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, CorrelaçãoExpoenteD correlação) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public CálculoExpoenteD(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, CorrelaçãoExpoenteD correlação) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             _correlação = correlação;
             ZerarPerfisSaída();

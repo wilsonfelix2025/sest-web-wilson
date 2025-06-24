@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Poço.RenomearPoço
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> RenomearPoço(string id, RenomearPoçoRequest request)
+        public async Task<IActionResult> RenomearPoço(string id, [FromBody] RenomearPoçoRequest request)
         {
             var output = await _renomearPoçoUseCase.Execute(id, request.NomePoço);
             _presenter.Populate(output);

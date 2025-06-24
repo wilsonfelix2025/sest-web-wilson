@@ -18,7 +18,7 @@ namespace SestWeb.Domain.Entities.Perfis
         public static GrupoPerfis Gradientes { get; private set; } = new GrupoPerfis("Gradientes", 3);
 
         [BsonConstructor]
-        private GrupoPerfis(string nome, int valor)
+        public GrupoPerfis(string nome, int valor)
         {
             Nome = nome;
             Valor = valor;

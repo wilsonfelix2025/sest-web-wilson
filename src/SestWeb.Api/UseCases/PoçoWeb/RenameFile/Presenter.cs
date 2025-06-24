@@ -13,7 +13,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.RenameFile
         ///<inheritdoc />
         public void Populate(RenameFileOutput output)
         {
-            switch(output.Status)
+            switch (output.Status)
             {
                 case RenameFileStatus.FileRenamed:
                     ViewModel = new CreatedResult("", new { name = output.Name, description = output.Description, comment = output.Comment, fileType = output.FileType, schema = output.Schema });

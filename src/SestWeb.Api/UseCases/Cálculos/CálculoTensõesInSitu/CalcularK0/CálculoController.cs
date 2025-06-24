@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CalcularK0
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CalcularK0Acompanhamento(CalcularK0Request request)
+        public async Task<IActionResult> CalcularK0Acompanhamento([FromBody] CalcularK0Request request)
         {
             var input = PreencherInput(request);
 

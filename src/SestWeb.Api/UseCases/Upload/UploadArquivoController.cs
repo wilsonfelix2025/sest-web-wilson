@@ -14,7 +14,7 @@ namespace SestWeb.Api.UseCases.Upload
         private readonly IUploadArquivoUseCase _uploadArquivoUseCase;
         private readonly Presenter _presenter;
 
-        public UploadArquivoController(IUploadArquivoUseCase uploadArquivoUseCase , Presenter presenter)
+        public UploadArquivoController(IUploadArquivoUseCase uploadArquivoUseCase, Presenter presenter)
         {
             _uploadArquivoUseCase = uploadArquivoUseCase;
             _presenter = presenter;

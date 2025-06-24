@@ -32,9 +32,9 @@ namespace SestWeb.Api.UseCases.Perfil.EditarPerfil
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterPerfil(string id, EditarPerfilRequest request)
+        public async Task<IActionResult> ObterPerfil(string id, [FromBody] EditarPerfilRequest request)
         {
-            EstiloLinha estiloLinhaRequest ;
+            EstiloLinha estiloLinhaRequest;
             double espessuraRequest = double.Parse(request.EstiloVisual["espessura"]);
 
             if (string.IsNullOrWhiteSpace(request.EstiloVisual["estiloLinha"]))
@@ -44,7 +44,7 @@ namespace SestWeb.Api.UseCases.Perfil.EditarPerfil
             }
             else
             {
-                estiloLinhaRequest = (EstiloLinha) Enum.Parse(typeof(EstiloLinha), request.EstiloVisual["estiloLinha"]);
+                estiloLinhaRequest = (EstiloLinha)Enum.Parse(typeof(EstiloLinha), request.EstiloVisual["estiloLinha"]);
             }
 
 
@@ -52,7 +52,7 @@ namespace SestWeb.Api.UseCases.Perfil.EditarPerfil
                 request.EstiloVisual["corDaLinha"],
                 espessuraRequest,
                 estiloLinhaRequest,
-                (TipoMarcador) Enum.Parse(typeof(TipoMarcador), request.EstiloVisual["marcador"]),
+                (TipoMarcador)Enum.Parse(typeof(TipoMarcador), request.EstiloVisual["marcador"]),
                 request.EstiloVisual["corDoMarcador"]
             );
 

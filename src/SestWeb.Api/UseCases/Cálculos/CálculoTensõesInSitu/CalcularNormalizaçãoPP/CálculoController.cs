@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CalcularNormaliz
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CalcularNormalizaçãoPP(CalcularNormalizaçãoPPRequest request)
+        public async Task<IActionResult> CalcularNormalizaçãoPP([FromBody] CalcularNormalizaçãoPPRequest request)
         {
             var input = PreencherInput(request);
 
@@ -58,7 +58,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CalcularNormaliz
 
                     input.ListaLot.Add(lot);
                 }
-                
+
             }
 
             return input;

@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.MontagemPerfis
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> InserirTrecho(Request request)
+        public async Task<IActionResult> InserirTrecho([FromBody] Request request)
         {
             Log.Information("Recebendo dados para montar perfis: " + request);
 

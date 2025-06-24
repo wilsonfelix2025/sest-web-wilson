@@ -21,13 +21,13 @@ namespace SestWeb.Api.UseCases.Perfil.CriarPerfil
             switch (output.Status)
             {
                 case CriarPerfilStatus.PerfilCriado:
-                    ViewModel = new CreatedAtRouteResult("ObterPerfil", new {id = output.PerfilOld.Id}, output.PerfilOld);
+                    ViewModel = new CreatedAtRouteResult("ObterPerfil", new { id = output.PerfilOld.Id }, output.PerfilOld);
                     break;
                 case CriarPerfilStatus.PerfilNãoCriado:
                     ViewModel = new BadRequestObjectResult(output.Mensagem);
                     break;
                 default:
-                    ViewModel = new StatusCodeResult((int) HttpStatusCode.InternalServerError);
+                    ViewModel = new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                     break;
             }
         }

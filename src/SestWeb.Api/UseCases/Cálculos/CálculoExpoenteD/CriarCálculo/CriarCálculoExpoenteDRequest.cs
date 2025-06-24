@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 namespace SestWeb.Api.UseCases.Cálculos.CálculoExpoenteD.CriarCálculo
-{ 
+{
     public class CriarCálculoExpoenteDRequest
     {
         /// <summary>

@@ -10,7 +10,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Base.PerfisDeSaída
 {
     public class PerfisSaída : IPerfisSaída
     {
-        private PerfisSaída(IList<PerfilBase> perfis)
+        public PerfisSaída(IList<PerfilBase> perfis)
         {
             Perfis = new List<PerfilBase>(perfis);
             IdPerfis = new List<string>();

@@ -20,7 +20,7 @@ namespace SestWeb.Api.UseCases.Usuário.TrocarSenha
             _useCase = useCase;
             _presenter = presenter;
         }
-        
+
         /// <summary>
         /// Altera a senha do usuário autenticado.
         /// </summary>

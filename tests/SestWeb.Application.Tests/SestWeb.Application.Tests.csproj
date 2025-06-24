@@ -1,10 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
-    <TargetFramework>netcoreapp2.1</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="FakeItEasy" Version="6.0.0" />
     <PackageReference Include="NFluent" Version="2.7.0" />
@@ -15,13 +13,10 @@
     </PackageReference>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.3.0" />
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\..\src\SestWeb.Application\SestWeb.Application.csproj" />
   </ItemGroup>
-
   <ItemGroup>
     <Folder Include="UseCases\Cálculos\" />
   </ItemGroup>
-
 </Project>

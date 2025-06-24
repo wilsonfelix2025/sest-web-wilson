@@ -19,7 +19,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private GECD(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public GECD(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
             EstiloVisual = new EstiloVisual("#00e4fd", 1.0, EstiloLinha.Solid, TipoMarcador.Nenhum, "Transparent");
         }

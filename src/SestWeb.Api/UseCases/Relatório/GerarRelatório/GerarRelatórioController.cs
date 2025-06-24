@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Internal;
 using SestWeb.Api.UseCases.Relatório;
 using SestWeb.Application.UseCases.GerarRelatórioUseCase;
 using SestWeb.Application.UseCases.RelatórioUseCases;
@@ -26,7 +25,7 @@ namespace SestWeb.Api.UseCases.GerarRelatório
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> GerarRelatório(GerarRelatórioRequest request)
+        public async Task<IActionResult> GerarRelatório([FromBody] GerarRelatórioRequest request)
         {
             var input = PreencherInput(request);
 
@@ -36,7 +35,7 @@ namespace SestWeb.Api.UseCases.GerarRelatório
             return _presenter.ViewModel;
         }
 
-        private GerarRelatórioInput PreencherInput(GerarRelatórioRequest request) 
+        private GerarRelatórioInput PreencherInput(GerarRelatórioRequest request)
         {
             var estratigrafias = new List<RelatórioEntryInput>();
             var gráficos = new List<RelatórioEntryInput>();
@@ -46,12 +45,12 @@ namespace SestWeb.Api.UseCases.GerarRelatório
                 estratigrafias.Add(ObterEntryRequestDeEntryInput(estratigrafia));
             }
 
-            foreach(var gráfico in request.Graficos)
+            foreach (var gráfico in request.Graficos)
             {
                 gráficos.Add(ObterEntryRequestDeEntryInput(gráfico));
             }
 
-            var input = new GerarRelatórioInput 
+            var input = new GerarRelatórioInput
             {
                 AlturaMR = request.AlturaMR,
                 IdPoço = request.IdPoço,

@@ -13,7 +13,7 @@ namespace SestWeb.Api.UseCases.InserirTrecho
             switch (output.Status)
             {
                 case InserirTrechoStatus.InserirTrechoComSucesso:
-                    ViewModel = new OkObjectResult(new { output.Mensagem, output.Perfil } );
+                    ViewModel = new OkObjectResult(new { output.Mensagem, output.Perfil });
                     break;
                 case InserirTrechoStatus.InserirTrechoComFalha:
                     ViewModel = new BadRequestObjectResult(new { output.Mensagem });
@@ -25,7 +25,7 @@ namespace SestWeb.Api.UseCases.InserirTrecho
                     ViewModel = new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                     break;
             }
-            
+
         }
     }
 }

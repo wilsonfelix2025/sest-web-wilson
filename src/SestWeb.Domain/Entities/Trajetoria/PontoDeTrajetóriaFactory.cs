@@ -27,6 +27,7 @@ namespace SestWeb.Domain.Entities.Trajetoria
             }
             catch (Exception e)
             {
+                Console.WriteLine("\nErro:\n " + e);
                 pontoDeTrajetória = default;
                 return false;
             }
@@ -52,6 +53,7 @@ namespace SestWeb.Domain.Entities.Trajetoria
             }
             catch (Exception e)
             {
+                Console.WriteLine("\nErro:\n " + e);
                 pontoDeTrajetória = default;
                 return false;
             }
@@ -82,6 +84,7 @@ namespace SestWeb.Domain.Entities.Trajetoria
             }
             catch (Exception e)
             {
+                Console.WriteLine("\nErro:\n " + e);
                 pontoDeTrajetória = default;
                 return false;
             }

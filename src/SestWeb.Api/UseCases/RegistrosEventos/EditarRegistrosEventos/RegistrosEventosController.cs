@@ -29,7 +29,7 @@ namespace SestWeb.Api.UseCases.RegistrosEventos.EditarRegistrosEventos
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> EditarRegistrosEventos(EditarRegistrosEventosRequest request)
+        public async Task<IActionResult> EditarRegistrosEventos([FromBody] EditarRegistrosEventosRequest request)
         {
             var output = await _editarRegistrosEventosUseCase.Execute(
                 request.IdPoço,

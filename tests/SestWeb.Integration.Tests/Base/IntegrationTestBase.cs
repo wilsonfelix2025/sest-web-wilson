@@ -41,7 +41,7 @@ namespace SestWeb.Integration.Tests.Base
                 .UseStartup<Startup>()
                 .ConfigureAppConfiguration((builderContext, config) =>
                 {
-                    IHostingEnvironment env = builderContext.HostingEnvironment;
+                    IWebHostEnvironment env = builderContext.HostingEnvironment;
                     config.AddJsonFile("autofac.json")
                         .AddJsonFile("appsettings.json")
                         .AddEnvironmentVariables();

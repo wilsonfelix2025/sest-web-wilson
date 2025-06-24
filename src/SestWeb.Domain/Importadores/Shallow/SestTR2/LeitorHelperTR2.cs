@@ -72,6 +72,7 @@ namespace SestWeb.Domain.Importadores.Shallow.SestTR2
             }
             catch (Exception e)
             {
+                Console.WriteLine("Erro: " + e);
                 Console.WriteLine("Erro ao descomprimir via GZIP");
             }
 

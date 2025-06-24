@@ -20,7 +20,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
             _context = context;
         }
 
-        private async Task AtualizarArvore(Poço poço, RegistroEvento registroEvento)
+        private Task AtualizarArvore(Poço poço, RegistroEvento registroEvento)
         {
             // Se tiver algum trecho
             if (registroEvento.Trechos.Count > 0)
@@ -94,6 +94,8 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 // Se não tem trecho, remove da árvore
                 poço.State.RemoveFromTree(registroEvento.Id.ToString());
             }
+
+            return Task.CompletedTask;
         }
 
         public async Task<bool> AtualizarRegistroEvento(Poço poço, RegistroEvento registroEventoAtualizado)
@@ -120,6 +122,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -150,6 +153,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }

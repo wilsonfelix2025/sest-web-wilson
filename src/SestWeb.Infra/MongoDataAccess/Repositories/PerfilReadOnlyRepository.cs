@@ -60,7 +60,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
             var filter = Builders<PerfilBase>.Filter
                 .In(p => p.Id.ToString(), listaIds);
 
-            var perfis = _context.Perfis.Find(filter).ToList();
+            var perfis = await _context.Perfis.Find(filter).ToListAsync();
 
             return perfis;
 

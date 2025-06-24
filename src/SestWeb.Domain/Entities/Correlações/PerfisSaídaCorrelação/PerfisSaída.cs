@@ -9,7 +9,7 @@ namespace SestWeb.Domain.Entities.Correlações.PerfisSaídaCorrelação
 {
     public class PerfisSaída : IPerfisSaída//: PerfisBase, IPerfisSaída
     {
-        private PerfisSaída(List<string> tipos)
+        public PerfisSaída(List<string> tipos)
         {
             Tipos = tipos.Distinct().ToList();
         }// : base(tipos) { }

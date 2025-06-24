@@ -27,7 +27,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Tensões
     public class CálculoTensões : Cálculo, ICálculoTensões
     {
         #region Constructor
-        private CálculoTensões(string nome, MetodologiaCálculoTensãoHorizontalMenorEnum metodologiaCálculoTensãoHorizontalMenor, GrupoCálculo grupoCálculo
+        public CálculoTensões(string nome, MetodologiaCálculoTensãoHorizontalMenorEnum metodologiaCálculoTensãoHorizontalMenor, GrupoCálculo grupoCálculo
             , IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, List<ParâmetrosLotDTO> parâmetrosLotDTO
             , DepleçãoDTO depleção, double? coeficiente, BreakoutDTO breakout, RelaçãoTensãoDTO relaçãoTensão, FraturasTrechosVerticaisDTO fraturasTrechosVerticais
             , Geometria geometria, DadosGerais dadosGerais, MetodologiaCálculoTensãoHorizontalMaiorEnum metodologiaTHORmax) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)

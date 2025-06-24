@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Estratigrafia.AdicionarItemEstratigrafia
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AdicionarItemEstratigrafia([FromRoute]string id, [FromBody] AdicionarItemEstratigrafiaRequest request)
+        public async Task<IActionResult> AdicionarItemEstratigrafia([FromRoute] string id, [FromBody] AdicionarItemEstratigrafiaRequest request)
         {
             var input = new AdicionarItemEstratigrafiaInput(id, request.Tipo, request.PM, request.Sigla, request.Descrição, request.Idade);
             var output = await _adicionarItemEstratigrafiaUseCase.Execute(input);

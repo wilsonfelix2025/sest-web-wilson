@@ -28,7 +28,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateWell
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateWell(WellRequest request)
+        public async Task<IActionResult> CreateWell([FromBody] WellRequest request)
         {
             CreateWellOutput output = await _useCase.Execute(Request.Headers["Authorization"].ToString(), request.Name, request.OilFieldId);
 

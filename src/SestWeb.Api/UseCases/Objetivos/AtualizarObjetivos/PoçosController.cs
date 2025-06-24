@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Objetivos.AtualizarObjetivos
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AtualizarObjetivos([FromRoute]string id, [FromBody] AtualizarObjetivosRequest request)
+        public async Task<IActionResult> AtualizarObjetivos([FromRoute] string id, [FromBody] AtualizarObjetivosRequest request)
         {
             var input = new AtualizarObjetivosInput(request.ProfundidadeReferência, request.Objetivos);
             var output = await _atualizarSapatasUseCase.Execute(id, input);

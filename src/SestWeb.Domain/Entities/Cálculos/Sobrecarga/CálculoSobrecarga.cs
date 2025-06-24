@@ -21,7 +21,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Sobrecarga
         private readonly ICálculoTensãoVertical _tvert;
         private readonly ICálculoGradienteSobrecarga _gSobr;
 
-        private CálculoSobrecarga(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, 
+        public CálculoSobrecarga(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, 
             IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, ICálculoTensãoVertical cálculoTensãoVertical,
             ICálculoGradienteSobrecarga cálculoGradienteSobrecarga) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {

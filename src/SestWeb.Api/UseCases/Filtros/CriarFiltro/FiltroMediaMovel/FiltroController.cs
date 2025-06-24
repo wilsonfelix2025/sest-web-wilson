@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Filtros.CriarFiltro.FiltroMediaMovel
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarFiltro(FiltroMediaMovelRequest request)
+        public async Task<IActionResult> CriarFiltro([FromBody] FiltroMediaMovelRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input);

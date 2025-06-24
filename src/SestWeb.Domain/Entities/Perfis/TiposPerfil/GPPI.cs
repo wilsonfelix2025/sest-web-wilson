@@ -19,7 +19,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private GPPI(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public GPPI(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
             //para iniciar com a cor default Azul 
             EstiloVisual = new EstiloVisual("#FF0000", 1.0, EstiloLinha.Solid, TipoMarcador.Circulo, "#FF0000");

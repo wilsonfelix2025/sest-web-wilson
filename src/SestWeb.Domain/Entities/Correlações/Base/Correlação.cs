@@ -13,7 +13,7 @@ namespace SestWeb.Domain.Entities.Correlações.Base
 {
     public class Correlação : ICorrelação, ISupportInitialize
     {
-        private Correlação(string nome, IAutor autor, string descrição, Origem origem, IExpressão expressão)
+        public Correlação(string nome, IAutor autor, string descrição, Origem origem, IExpressão expressão)
         {
             Nome = nome;
             Autor = autor;

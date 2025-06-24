@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.ComposiçãoPerfil
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ComporPerfil(Request request)
+        public async Task<IActionResult> ComporPerfil([FromBody] Request request)
         {
             Log.Information("Recebendo dados para compor perfil: " + request);
 

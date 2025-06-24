@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateOpUnit
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateOpUnit(OpUnitRequest request)
+        public async Task<IActionResult> CreateOpUnit([FromBody] OpUnitRequest request)
         {
             var output = await _useCase.Execute(request.Name, request.Url);
 

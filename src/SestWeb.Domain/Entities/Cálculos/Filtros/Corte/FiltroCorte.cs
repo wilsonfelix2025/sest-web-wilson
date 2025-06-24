@@ -14,7 +14,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Filtros.Corte
         public double? LimiteSuperior { get; }
         public TipoCorteEnum? TipoCorte { get; }
         
-        private FiltroCorte(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public FiltroCorte(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             LimiteInferior = limiteInferior;
             LimiteSuperior = limiteSuperior;

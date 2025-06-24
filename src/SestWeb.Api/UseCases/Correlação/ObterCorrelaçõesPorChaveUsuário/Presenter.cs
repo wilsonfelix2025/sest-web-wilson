@@ -12,7 +12,7 @@ namespace SestWeb.Api.UseCases.Correlação.ObterCorrelaçõesPorChaveUsuário
         /// <summary>
         /// ViewModel
         /// </summary>
-            public IActionResult ViewModel { get; private set; }
+        public IActionResult ViewModel { get; private set; }
 
         /// <summary>
         /// Popula a ViewModel

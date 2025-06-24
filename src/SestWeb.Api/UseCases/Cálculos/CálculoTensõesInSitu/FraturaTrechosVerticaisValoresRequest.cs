@@ -3,6 +3,6 @@
     public class FraturaTrechosVerticaisValoresRequest
     {
         public double PM { get; set; }
-        public double PesoFluido { get; set; }        
+        public double PesoFluido { get; set; }
     }
 }

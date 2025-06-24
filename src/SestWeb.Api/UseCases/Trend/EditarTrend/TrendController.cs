@@ -29,7 +29,7 @@ namespace SestWeb.Api.UseCases.Trend.EditarTrend
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarTrend(EditarTrendRequest request)
+        public async Task<IActionResult> EditarTrend([FromBody] EditarTrendRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input, request.IdPerfil, request.NomeTrend);

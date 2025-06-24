@@ -13,7 +13,7 @@ namespace SestWeb.Api.UseCases.GerarRelatório
         public RelatórioEntryRequest Litologia { get; set; }
         public bool Nome { get; set; }
         public bool ProfundidadeFinal { get; set; }
-        public bool Tipo { get; set; } 
+        public bool Tipo { get; set; }
         public RelatórioEntryRequest Trajetoria { get; set; }
     }
 }

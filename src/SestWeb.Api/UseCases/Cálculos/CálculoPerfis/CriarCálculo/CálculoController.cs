@@ -2,8 +2,9 @@
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Internal;
 using SestWeb.Application.UseCases.CálculosUseCase.CálculoPerfis.CriarCálculo;
+using System.Linq;
+
 
 namespace SestWeb.Api.UseCases.Cálculos.CálculoPerfis.CriarCálculo
 {
@@ -23,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPerfis.CriarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarCálculoPerfis(CriarCalculoPerfisRequest request)
+        public async Task<IActionResult> CriarCálculoPerfis([FromBody] CriarCalculoPerfisRequest request)
         {
             var input = PreencherInput(request);
 
@@ -36,7 +37,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPerfis.CriarCálculo
         private CriarCalculoPerfisInput PreencherInput(CriarCalculoPerfisRequest request)
         {
             var input = new CriarCalculoPerfisInput();
-            
+
 
             if (request.Trechos != null && request.Trechos.Any())
             {
@@ -78,7 +79,9 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPerfis.CriarCálculo
             {
                 var parametroInput = new ParametroInput
                 {
-                    Correlação = param.Correlação, Parâmetro = param.Parâmetro, Valor = param.Valor
+                    Correlação = param.Correlação,
+                    Parâmetro = param.Parâmetro,
+                    Valor = param.Valor
                 };
 
                 listaParametrosInput.Add(parametroInput);

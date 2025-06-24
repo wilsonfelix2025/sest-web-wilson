@@ -7,7 +7,7 @@ namespace SestWeb.Domain.Entities.Correlações.AutorCorrelação
 {
     public class Autor : IAutor, IEquatable<Autor>
     {
-        private Autor(string nome, string chave, DateTime dataCriação)
+        public Autor(string nome, string chave, DateTime dataCriação)
         {
             Nome = nome;
             Chave = chave;

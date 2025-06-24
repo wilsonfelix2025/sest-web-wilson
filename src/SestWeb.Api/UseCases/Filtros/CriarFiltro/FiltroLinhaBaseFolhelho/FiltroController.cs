@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Filtros.CriarFiltro.FiltroLinhaBaseFolhelho
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarFiltro(FiltroLinhaBaseFolhelhoRequest request)
+        public async Task<IActionResult> CriarFiltro([FromBody] FiltroLinhaBaseFolhelhoRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input);

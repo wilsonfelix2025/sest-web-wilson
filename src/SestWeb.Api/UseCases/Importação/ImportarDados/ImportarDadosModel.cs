@@ -6,7 +6,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
 {
     public class ImportarDadosModel
     {
-        public ImportarDadosModel(string mensagem,List<PerfilBase> perfis)
+        public ImportarDadosModel(string mensagem, List<PerfilBase> perfis)
         {
             Mensagem = mensagem;
             Perfis = perfis;

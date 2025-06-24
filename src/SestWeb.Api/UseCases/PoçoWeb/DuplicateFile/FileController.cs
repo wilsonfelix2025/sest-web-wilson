@@ -28,7 +28,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.DuplicateFile
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> DuplicateFile(DuplicateFileRequest request)
+        public async Task<IActionResult> DuplicateFile([FromBody] DuplicateFileRequest request)
         {
             var output = await _useCase.Execute(Request.Headers["Authorization"].ToString(), request.Id);
 

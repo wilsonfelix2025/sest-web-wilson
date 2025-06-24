@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36121.58
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29806.167
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SestWeb.Infra", "src\SestWeb.Infra\SestWeb.Infra.csproj", "{223136C2-B8F2-4D40-A178-B1FED88B9F84}"
 EndProject
@@ -20,9 +20,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SestWeb.Integration.Tests", "tests\SestWeb.Integration.Tests\SestWeb.Integration.Tests.csproj", "{A4DE079F-E595-44D2-BC3D-50683EA483C8}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "SestWeb.Api", "src\SestWeb.Api\SestWeb.Api.csproj", "{06288240-7A90-42B1-8FB0-CD544061AC3C}"
-	ProjectSection(ProjectDependencies) = postProject
-		{5E1D2A5F-C422-46B4-93E8-B7BB1C8E82C5} = {5E1D2A5F-C422-46B4-93E8-B7BB1C8E82C5}
-	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

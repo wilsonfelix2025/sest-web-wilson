@@ -19,7 +19,7 @@ namespace SestWeb.Domain.Entities.Perfis.TiposPerfil
         }
 
         [BsonConstructor]
-        private GTHORmax(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
+        public GTHORmax(string nome, IConversorProfundidade conversorProfundidade, ILitologia litologia) : base(nome, conversorProfundidade, litologia)
         {
             EstiloVisual = new EstiloVisual("#0000ff", 1.0, EstiloLinha.Solid, TipoMarcador.Nenhum, "Transparent");
         }

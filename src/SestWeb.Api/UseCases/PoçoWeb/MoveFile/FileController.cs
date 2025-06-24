@@ -26,7 +26,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.MoveFile
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> MoveFile(MoveFileRequest request)
+        public async Task<IActionResult> MoveFile([FromBody] MoveFileRequest request)
         {
             var output = await _useCase.Execute(request.FileId, request.WellId);
 

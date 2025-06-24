@@ -22,7 +22,7 @@ namespace SestWeb.Api.UseCases.Filtros.EditarFiltro.FiltroLitologia
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarFiltro(FiltroLitologiaRequest request)
+        public async Task<IActionResult> EditarFiltro([FromBody] FiltroLitologiaRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input);

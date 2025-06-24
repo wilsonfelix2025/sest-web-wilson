@@ -21,7 +21,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoGradientes.Recalcular
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Recalcular(RecalcularCálculoGradientesRequest request)
+        public async Task<IActionResult> Recalcular([FromBody] RecalcularCálculoGradientesRequest request)
         {
             var input = PreencherInput(request);
 
@@ -36,10 +36,10 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoGradientes.Recalcular
             var input = new RecalcularCálculoGradientesInput
             {
                 IdPoço = request.IdPoço,
-                IdCálculo = request.IdCálculo                
+                IdCálculo = request.IdCálculo
             };
 
             return input;
-        }       
+        }
     }
 }

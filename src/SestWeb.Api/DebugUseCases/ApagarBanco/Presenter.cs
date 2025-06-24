@@ -18,7 +18,7 @@ namespace SestWeb.Api.DebugUseCases.ApagarBanco
         /// <param name="isOK">Status da operação.</param>
         public void Populate(bool isOK)
         {
-            ViewModel = isOK ? new OkObjectResult(new {Status = "OK", Mensagem = "Banco de dados deletado com sucesso"}) : new OkObjectResult(new {Status = "Not OK", Mensagem = "Operação não realizada"});
+            ViewModel = isOK ? new OkObjectResult(new { Status = "OK", Mensagem = "Banco de dados deletado com sucesso" }) : new OkObjectResult(new { Status = "Not OK", Mensagem = "Operação não realizada" });
         }
     }
 }

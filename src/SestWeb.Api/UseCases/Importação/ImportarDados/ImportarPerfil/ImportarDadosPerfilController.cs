@@ -31,7 +31,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ImportarDadosPerfil(ImportarDadosPerfilRequest request)
+        public async Task<IActionResult> ImportarDadosPerfil([FromBody] ImportarDadosPerfilRequest request)
         {
             Log.Information("Recebendo importação de dados de trajetória: " + request);
 
@@ -93,7 +93,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
                 case "AZTHm":
                     tipoPerfil = "AZTHmin";
                     break;
-                default:                    
+                default:
                     break;
             }
 

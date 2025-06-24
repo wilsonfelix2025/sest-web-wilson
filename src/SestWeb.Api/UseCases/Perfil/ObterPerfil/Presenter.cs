@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Perfil.ObterPerfil
                     ViewModel = new OkObjectResult(new { mensagem = output.Mensagem, perfil = output.PerfilOld });
                     break;
                 case ObterPerfilStatus.PerfilNãoEncontrado:
-                    ViewModel = new NotFoundObjectResult(new {mensagem = output.Mensagem});
+                    ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case ObterPerfilStatus.PerfilNãoObtido:
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });

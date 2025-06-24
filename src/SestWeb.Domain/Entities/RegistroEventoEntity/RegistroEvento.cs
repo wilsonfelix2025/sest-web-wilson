@@ -77,7 +77,7 @@ namespace SestWeb.Domain.Entities.RegistrosEventos
             _trechos = new List<TrechoRegistroEvento>();
         }
 
-        public void AddTrecho(double pmTopo, double pmBase, double pvTopo, double pvBase, string comentário, IConversorProfundidade conversorProfundidade)
+        public void AddTrecho(double? pmTopo, double? pmBase, double? pvTopo, double? pvBase, string comentário, IConversorProfundidade conversorProfundidade)
         {
             if (pmBase == null && pmTopo != null)
             {
@@ -87,11 +87,17 @@ namespace SestWeb.Domain.Entities.RegistrosEventos
             {
                 pvBase = pvTopo;
             }
-            PontoRegistroEvento pTopo = new PontoRegistroEvento(pmTopo, pvTopo, conversorProfundidade);
-            PontoRegistroEvento pBase = new PontoRegistroEvento(pmBase, pvBase, conversorProfundidade);
+
+            // É necessário garantir que não são nulos aqui
+            if (pmTopo == null || pvTopo == null || pmBase == null || pvBase == null)
+                throw new ArgumentException("Todos os parâmetros devem ser informados ou inferíveis.");
+
+            var pTopo = new PontoRegistroEvento(pmTopo.Value, pvTopo.Value, conversorProfundidade);
+            var pBase = new PontoRegistroEvento(pmBase.Value, pvBase.Value, conversorProfundidade);
 
             AddTrecho(pTopo, pBase, comentário, conversorProfundidade);
         }
+
 
         public void AddTrecho(double pm, double pv, double valor, string comentário, IConversorProfundidade conversorProfundidade)
         {

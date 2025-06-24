@@ -10,7 +10,7 @@ namespace SestWeb.Api.UseCases.Usuário.RegistrarUsuario
 
         public void Populate(RegistrarUsuarioOutput output)
         {
-            switch(output.Status)
+            switch (output.Status)
             {
                 case RegistrarUsuarioStatus.UsuarioCriado:
                     ViewModel = new CreatedResult("", new { email = output.Email, mensagem = output.Mensagem, idUsuario = output.IdUsuario, codigoConfirmaçãoEmail = output.CodigoConfirmaçãoEmail });

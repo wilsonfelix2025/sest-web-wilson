@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Trajetória.ObterTrajetória
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterTrajetória([FromRoute]string id)
+        public async Task<IActionResult> ObterTrajetória([FromRoute] string id)
         {
             var output = await _obterTrajetóriaUseCase.Execute(id);
             _presenter.Populate(output);

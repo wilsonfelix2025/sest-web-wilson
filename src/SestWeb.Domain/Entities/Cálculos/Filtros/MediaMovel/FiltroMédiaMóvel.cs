@@ -20,7 +20,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Filtros.MediaMovel
         public TipoCorteEnum? TipoCorte { get; }
         public int NúmeroPontos { get; }
 
-        private FiltroMédiaMóvel(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, int númeroPontos) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public FiltroMédiaMóvel(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, int númeroPontos) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             LimiteInferior = limiteInferior;
             LimiteSuperior = limiteSuperior;

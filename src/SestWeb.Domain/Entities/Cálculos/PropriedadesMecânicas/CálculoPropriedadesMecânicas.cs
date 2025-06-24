@@ -25,7 +25,7 @@ namespace SestWeb.Domain.Entities.Cálculos.PropriedadesMecânicas
     {
         #region Constructor
 
-        private CálculoPropriedadesMecânicas(string nome, IList<ICorrelação> listaCorrelação, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, IList<TrechoDeCáculoPropriedadesMecânicasPorGrupoLitológico> trechos, ICorrelaçãoFactory correlaçãoFactory, Geometria geometria, DadosGerais dadosGerais, List<TrechoDTO> trechosFront, string correlaçãoDoCálculo, List<CorrelaçõesDefaultPorGrupoLitológicoCálculoPropriedadesMecânicas> regiões, List<RegiãoDTO> regiõesFront) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public CálculoPropriedadesMecânicas(string nome, IList<ICorrelação> listaCorrelação, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, IList<TrechoDeCáculoPropriedadesMecânicasPorGrupoLitológico> trechos, ICorrelaçãoFactory correlaçãoFactory, Geometria geometria, DadosGerais dadosGerais, List<TrechoDTO> trechosFront, string correlaçãoDoCálculo, List<CorrelaçõesDefaultPorGrupoLitológicoCálculoPropriedadesMecânicas> regiões, List<RegiãoDTO> regiõesFront) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             CorrelaçãoDoCálculo = correlaçãoDoCálculo;
             ListaCorrelação = listaCorrelação;

@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.CriarPerfilRela�
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarPerfilRelaçãoTensões(Request request)
+        public async Task<IActionResult> CriarPerfilRelaçãoTensões([FromBody] Request request)
         {
             var input = PreencherInput(request);
 

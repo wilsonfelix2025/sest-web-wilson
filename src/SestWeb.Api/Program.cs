@@ -31,7 +31,7 @@ namespace SestWeb.Api
                 .UseStartup<Startup>()
                 .ConfigureAppConfiguration((builderContext, config) =>
                 {
-                    IHostingEnvironment env = builderContext.HostingEnvironment;
+                    IWebHostEnvironment env = builderContext.HostingEnvironment;
                     config.AddJsonFile($"autofac.{env.EnvironmentName}.json");
                     config.AddJsonFile("appsettings.json");
                     config.AddEnvironmentVariables();
@@ -50,7 +50,8 @@ namespace SestWeb.Api
                 })
                 .UseIISIntegration()
                 .ConfigureServices(services => services.AddAutofac())
-                .UseUrls("http://0.0.0.0:5000");
+                .UseUrls("http://0.0.0.0:80");
+                
         }
     }
 }

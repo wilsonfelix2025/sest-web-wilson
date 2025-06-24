@@ -22,7 +22,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Filtros.LinhaBaseFolhelho
         public PerfilBase PerfilLBF { get; }
         public string IdPerfilLBF { get; }
 
-        private FiltroLinhaBaseFolhelho(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, PerfilBase perfilLBF) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public FiltroLinhaBaseFolhelho(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, PerfilBase perfilLBF) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             LimiteInferior = limiteInferior;
             LimiteSuperior = limiteSuperior;

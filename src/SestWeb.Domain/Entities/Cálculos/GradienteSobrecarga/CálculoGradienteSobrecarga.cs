@@ -20,7 +20,7 @@ namespace SestWeb.Domain.Entities.Cálculos.GradienteSobrecarga
 
         #region Constructor
 
-        private CálculoGradienteSobrecarga(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public CálculoGradienteSobrecarga(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
         }
 

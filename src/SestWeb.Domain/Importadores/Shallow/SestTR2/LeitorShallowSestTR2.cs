@@ -212,6 +212,7 @@ namespace SestWeb.Domain.Importadores.Shallow.SestTR2
                             }
                             catch (Exception ex)
                             {
+                                Console.WriteLine("Erro: " + ex);
                                 Console.WriteLine($"Não foi possível obter a unidade do perfil com mnemônico {mnemônicoPerfil}");
                             }
 

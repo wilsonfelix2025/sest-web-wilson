@@ -13,7 +13,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateOilField
         ///<inheritdoc />
         public void Populate(CreateOilFieldOutput output)
         {
-            switch(output.Status)
+            switch (output.Status)
             {
                 case CreateOilFieldStatus.OilFieldCreated:
                     ViewModel = new CreatedResult("", new { name = output.Name, opunit = output.OpUnit, status = output.Status, mensagem = output.Mensagem });

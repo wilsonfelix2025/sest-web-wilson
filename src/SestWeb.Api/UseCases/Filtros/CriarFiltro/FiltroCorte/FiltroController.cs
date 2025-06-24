@@ -22,7 +22,7 @@ namespace SestWeb.Api.UseCases.Filtros.CriarFiltro.FiltroCorte
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarFiltro(FiltroCorteRequest request)
+        public async Task<IActionResult> CriarFiltro([FromBody] FiltroCorteRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input);

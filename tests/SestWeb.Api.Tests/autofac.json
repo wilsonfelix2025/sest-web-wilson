@@ -8,7 +8,11 @@
         "DatabaseName": "sest-integration-test"
       }
     },
-    { "type": "SestWeb.Infra.ApplicationModule, SestWeb.Infra" },
-    { "type": "SestWeb.Api.Module, SestWeb.Api" }
+    {
+      "type": "SestWeb.Infra.ApplicationModule, SestWeb.Infra"
+    },
+    {
+      "type": "SestWeb.Api.Module, SestWeb.Api"
+    }
   ]
 }

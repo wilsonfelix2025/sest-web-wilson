@@ -1,0 +1,22 @@
+<mat-toolbar class="sest-breadcrumb-bottom">
+  <mat-toolbar-row>
+
+    <nav aria-label="breadcrumb">
+      <ol class="mat-subheading-2">
+        <li class="breadcrumb-item" (click)="jumpBackToLevel(0)" style="cursor: pointer; user-select: none;">
+          <mat-icon class="fa fa-folder"></mat-icon>
+          <span>Unidades operacionais</span>
+        </li>
+        <li class="breadcrumb-item" *ngFor="let breadcrumb of breadcrumbs; let i = index" (click)="jumpBackToLevel(i+1)"
+          style="cursor: pointer; user-select: none;">
+          <mat-icon [ngClass]="'fa ' + levelIcons[i]"></mat-icon>
+          <span>{{breadcrumb}}</span>
+        </li>
+      </ol>
+    </nav>
+
+
+    <span fxFlex></span>
+
+  </mat-toolbar-row>
+</mat-toolbar>

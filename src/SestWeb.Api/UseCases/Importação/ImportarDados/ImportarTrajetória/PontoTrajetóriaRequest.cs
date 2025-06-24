@@ -21,7 +21,7 @@ namespace SestWeb.Api.UseCases.Importação.ImportarDados
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
             if (obj.GetType() != this.GetType()) return false;
-            return Equals((PontoTrajetóriaRequest) obj);
+            return Equals((PontoTrajetóriaRequest)obj);
         }
 
         public override int GetHashCode()

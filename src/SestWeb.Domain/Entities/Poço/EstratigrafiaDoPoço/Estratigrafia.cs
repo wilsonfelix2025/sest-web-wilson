@@ -252,12 +252,12 @@ namespace SestWeb.Domain.Entities.Poço.EstratigrafiaDoPoço
 
         public void BeginInit()
         {
-            int a = 1;
+           // int a = 1;
         }
 
         public void EndInit()
         {
-            int b = 2;
+           // int b = 2;
         }
 
         #endregion

@@ -42,7 +42,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
             var filter = Builders<RegistroEvento>.Filter
                 .In(p => p.Id.ToString(), listaIds);
 
-            var registrosEventos = _context.RegistrosEventos.Find(filter).ToList();
+            var registrosEventos = await _context.RegistrosEventos.Find(filter).ToListAsync();
 
             return registrosEventos;
 

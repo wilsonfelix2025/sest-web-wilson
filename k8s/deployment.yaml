@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sestweb
+  labels:
+    app: sestweb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sestweb
+  template:
+    metadata:
+      labels:
+        app: sestweb
+    spec:
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+      containers:
+        - name: sestweb
+          image: 139.82.116.46:5001/gtep/cnooc/sestweb/sestweb:1.0
+          imagePullPolicy: Always
+          env:
+            - name: SERVER_URL
+              value: "http://sestweb.gtep/api"
+            - name: APP_URL
+              value: "http://sestweb.gtep"
+          ports:
+            - containerPort: 80

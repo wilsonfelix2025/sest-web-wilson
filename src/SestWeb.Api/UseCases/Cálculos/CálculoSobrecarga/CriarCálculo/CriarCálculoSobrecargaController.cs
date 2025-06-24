@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoSobrecarga.CriarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarCálculoSobrecarga(CriarCálculoSobrecargaRequest request)
+        public async Task<IActionResult> CriarCálculoSobrecarga([FromBody] CriarCálculoSobrecargaRequest request)
         {
             var input = PreencherInput(request);
             var output = await _useCase.Execute(input);

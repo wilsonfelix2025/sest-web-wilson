@@ -49,7 +49,7 @@ namespace SestWeb.Api.UseCases.Usuário.AutenticarUsuario
 
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(secret);
-           
+
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(new Claim[]

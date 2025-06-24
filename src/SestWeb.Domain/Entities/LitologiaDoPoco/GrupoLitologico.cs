@@ -24,7 +24,7 @@ namespace SestWeb.Domain.Entities.LitologiaDoPoco
         public int Valor { get; private set; }
 
         [BsonConstructor]
-        private GrupoLitologico(string nome, int valor)
+        public GrupoLitologico(string nome, int valor)
         {
             Nome = nome;
             Valor = valor;
@@ -51,6 +51,7 @@ namespace SestWeb.Domain.Entities.LitologiaDoPoco
             }
             catch (Exception e)
             {
+                Console.WriteLine("Erro: " + e);
                 return null;
             }
         }

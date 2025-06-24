@@ -27,7 +27,7 @@ namespace SestWeb.Api.UseCases.Objetivos.CriarObjetivo
                     ViewModel = new BadRequestObjectResult(output.Mensagem);
                     break;
                 default:
-                    ViewModel = new StatusCodeResult((int) HttpStatusCode.InternalServerError);
+                    ViewModel = new StatusCodeResult((int)HttpStatusCode.InternalServerError);
                     break;
             }
         }

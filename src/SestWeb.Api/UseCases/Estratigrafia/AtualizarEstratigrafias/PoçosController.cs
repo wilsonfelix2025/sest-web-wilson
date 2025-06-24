@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Estratigrafia.AtualizarEstratigrafias
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> AtualizarEstratigrafias([FromRoute]string id, [FromBody] AtualizarEstratigrafiasRequest request)
+        public async Task<IActionResult> AtualizarEstratigrafias([FromRoute] string id, [FromBody] AtualizarEstratigrafiasRequest request)
         {
             var input = new AtualizarEstratigrafiasInput(request.ProfundidadeReferência, request.Estratigrafias);
             var output = await _atualizarEstratigrafiasUseCase.Execute(id, input);

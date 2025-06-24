@@ -23,7 +23,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPerfis.EditarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarCálculoPerfis(EditarCalculoPerfisRequest request)
+        public async Task<IActionResult> EditarCálculoPerfis([FromBody] EditarCalculoPerfisRequest request)
         {
             var input = PreencherInput(request);
 

@@ -31,7 +31,7 @@ namespace SestWeb.Api.UseCases.Correlação.ObterTodasCorrelações
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case ObterTodasCorrelaçõesStatus.CorrelaçõesNãoEncontradas:
-                    ViewModel= new NotFoundObjectResult(new { mensagem = output.Mensagem });
+                    ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case ObterTodasCorrelaçõesStatus.PoçoNãoEncontrado:
                     ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });

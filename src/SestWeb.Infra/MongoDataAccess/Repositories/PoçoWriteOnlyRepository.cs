@@ -59,6 +59,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }
@@ -81,6 +82,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                 }
             }
         }
@@ -139,6 +141,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -169,6 +172,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -256,6 +260,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -322,6 +327,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
 
@@ -364,6 +370,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -388,6 +395,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -415,6 +423,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -441,6 +450,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -463,6 +473,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -489,6 +500,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -515,6 +527,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -540,6 +553,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -569,6 +583,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -598,6 +613,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -631,12 +647,13 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
         }
 
-        private async Task AtualizarTreeNoUpdateDasLitologias(Poço poçoAtualizado)
+        private  Task AtualizarTreeNoUpdateDasLitologias(Poço poçoAtualizado)
         {
             //atualizar a Tree da litografia, caso necessário
             poçoAtualizado.State.Tree.ForEach(t =>
@@ -659,6 +676,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                     });
                 }
             });
+            return Task.CompletedTask;
         }
 
         #endregion
@@ -684,6 +702,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -808,6 +827,7 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
                 catch (Exception e)
                 {
                     await session.AbortTransactionAsync();
+                    Console.Error.WriteLine($"Erro ao abortar transação: {e.Message}");
                     return false;
                 }
             }
@@ -903,11 +923,12 @@ namespace SestWeb.Infra.MongoDataAccess.Repositories
             }
         }
 
-        private async Task AtualizarTreeNaRemoçãoCálculo(string idCálculo, Cálculo calculo, Poço poçoAtual)
+        private Task AtualizarTreeNaRemoçãoCálculo(string idCálculo, Cálculo calculo, Poço poçoAtual)
         {
             //atualiza a árvore de perfis
             calculo.PerfisSaída.IdPerfis.ForEach(id => { poçoAtual.State.RemoveFromTree(id); });
             poçoAtual.State.RemoveFromTree(idCálculo);
+            return Task.CompletedTask;
         }
 
         #endregion

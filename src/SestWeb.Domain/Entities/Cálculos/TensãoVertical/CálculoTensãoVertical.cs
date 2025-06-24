@@ -25,7 +25,7 @@ namespace SestWeb.Domain.Entities.Cálculos.TensãoVertical
         private readonly double _convPressure = 1.422334;
         private readonly double _waterOvPressure;
 
-        private CálculoTensãoVertical(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada entradas, IPerfisSaída perfilTensãoVertical, Trajetória trajetória, ILitologia litologia, Geometria geometria, DadosGerais dadosGerais) : base(nome, grupoCálculo, entradas, perfilTensãoVertical, trajetória, litologia)
+        public CálculoTensãoVertical(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada entradas, IPerfisSaída perfilTensãoVertical, Trajetória trajetória, ILitologia litologia, Geometria geometria, DadosGerais dadosGerais) : base(nome, grupoCálculo, entradas, perfilTensãoVertical, trajetória, litologia)
         {
             _geometria = geometria;
             _trajetória = trajetória;

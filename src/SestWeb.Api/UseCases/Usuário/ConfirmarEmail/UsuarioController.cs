@@ -26,7 +26,7 @@ namespace SestWeb.Api.UseCases.Usuário.ConfirmarEmail
         [HttpPost("confirmarEmail")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> ConfirmarEmail([FromBody]ConfirmarEmailRequest request)
+        public async Task<IActionResult> ConfirmarEmail([FromBody] ConfirmarEmailRequest request)
         {
             var output = await _useCase.Execute(request.IdUsuario, request.Codigo);
             _presenter.Populate(output);

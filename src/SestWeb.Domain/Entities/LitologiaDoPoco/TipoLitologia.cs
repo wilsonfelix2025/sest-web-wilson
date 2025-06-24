@@ -14,7 +14,7 @@ namespace SestWeb.Domain.Entities.LitologiaDoPoco
         public static TipoLitologia Interpretada { get; } = new TipoLitologia("Interpretada", 2);
 
         [BsonConstructor]
-        private TipoLitologia(string nome, int valor)
+        public TipoLitologia(string nome, int valor)
         {
             Nome = nome;
             Valor = valor;

@@ -1,33 +1,15 @@
-# Etapa base
-FROM mcr.microsoft.com/dotnet/aspnet:2.1 AS base
+FROM mcr.microsoft.com/dotnet/core/aspnet:2.1
+
 WORKDIR /app
+
+COPY build/ ./
+
 EXPOSE 80
-EXPOSE 443
 
-# Etapa de build
-FROM mcr.microsoft.com/dotnet/sdk:2.1 AS build
-WORKDIR /source
+# Copia o script de entrada
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
-COPY src/SestWeb.Api/SestWeb.Api.csproj src/SestWeb.Api/
-COPY src/SestWeb.Application/SestWeb.Application.csproj src/SestWeb.Application/
-COPY src/SestWeb.Domain/SestWeb.Domain.csproj src/SestWeb.Domain/
-COPY src/SestWeb.Infra/SestWeb.Infra.csproj src/SestWeb.Infra/
+# Define o script como ponto de entrada
+ENTRYPOINT ["/entrypoint.sh"]
 
-RUN dotnet restore src/SestWeb.Api/SestWeb.Api.csproj
-
-COPY src/ src/
-
-WORKDIR /source/src/SestWeb.Api
-RUN dotnet build SestWeb.Api.csproj -c Release -o /app/build
-
-# Etapa de publicação corrigida
-FROM build AS publish
-WORKDIR /source/src/SestWeb.Api
-RUN dotnet publish SestWeb.Api.csproj -c Release -o /app/publish /p:UseAppHost=false
-
-# Etapa final
-FROM base AS final
-WORKDIR /app
-COPY --from=publish /app/publish .
-
-ENTRYPOINT ["dotnet", "SestWeb.Api.dll"]

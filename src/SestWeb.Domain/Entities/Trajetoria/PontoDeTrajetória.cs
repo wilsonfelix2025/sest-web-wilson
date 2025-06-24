@@ -50,7 +50,8 @@ namespace SestWeb.Domain.Entities.Trajetoria
 
         public double PmProj => 0d;
 
-        public double PvProj => PolCoordDispl != null ? PolCoordDispl * Math.Cos((PolCoordDirec - _getAngleFunc()) * Math.PI / 180) : 0d;
+        public double PvProj => PolCoordDispl * Math.Cos((PolCoordDirec - _getAngleFunc()) * Math.PI / 180);
+
 
         #endregion
 
@@ -110,30 +111,41 @@ namespace SestWeb.Domain.Entities.Trajetoria
 
             if (!BsonClassMap.IsClassMapRegistered(typeof(Profundidade)))
             {
-                BsonClassMap.RegisterClassMap<Profundidade>(profundidade =>
-                {
-                    profundidade.MapMember(prof => prof.Valor);
-                });
+                Profundidade.Map();
             }
 
-            BsonClassMap.RegisterClassMap<PontoDeTrajetória>(pontoDeTrajetória =>
+            BsonClassMap.RegisterClassMap<PontoDeTrajetória>(cm =>
             {
-                pontoDeTrajetória.AutoMap();
-                pontoDeTrajetória.MapMember(ponto => ponto.Pm);
-                pontoDeTrajetória.MapMember(ponto => ponto.Pv);
-                pontoDeTrajetória.MapMember(ponto => ponto.Inclinação);
-                pontoDeTrajetória.MapMember(ponto => ponto.Azimute);
-                pontoDeTrajetória.MapMember(ponto => ponto.NS);
-                pontoDeTrajetória.MapMember(ponto => ponto.DLS);
-                pontoDeTrajetória.MapMember(ponto => ponto.PolCoordDispl);
-                pontoDeTrajetória.MapMember(ponto => ponto.PolCoordDirec);
+                cm.AutoMap();
 
-                pontoDeTrajetória.MapMember(ponto => ponto.PmProj);
-                pontoDeTrajetória.MapMember(ponto => ponto.PvProj);
+                cm.MapCreator(p => new PontoDeTrajetória(
+                    p.Pm.Valor,
+                    p.Pv.Valor,
+                    p.Inclinação,
+                    p.Azimute,
+                    p.EW,
+                    p.NS,
+                    p.DLS,
+                    p.PolCoordDispl,
+                    p.PolCoordDirec,
+                    null // será registrado depois via RegisterGetAngleFunc
+                ));
 
-                pontoDeTrajetória.SetIgnoreExtraElements(true);
-                pontoDeTrajetória.SetDiscriminator(nameof(pontoDeTrajetória));
+                cm.MapMember(p => p.Pm);
+                cm.MapMember(p => p.Pv);
+                cm.MapMember(p => p.Inclinação);
+                cm.MapMember(p => p.Azimute);
+                cm.MapMember(p => p.EW);
+                cm.MapMember(p => p.NS);
+                cm.MapMember(p => p.DLS);
+                cm.MapMember(p => p.PolCoordDispl);
+                cm.MapMember(p => p.PolCoordDirec);
+
+                cm.SetIgnoreExtraElements(true);
+                cm.SetDiscriminator(nameof(PontoDeTrajetória));
             });
         }
+
+
     }
 }

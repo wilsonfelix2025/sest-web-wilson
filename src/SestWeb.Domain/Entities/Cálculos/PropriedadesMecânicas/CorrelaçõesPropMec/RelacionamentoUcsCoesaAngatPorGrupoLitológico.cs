@@ -13,7 +13,7 @@ namespace SestWeb.Domain.Entities.Cálculos.PropriedadesMecânicas.Correlações
     {
         #region Constructor
 
-        private RelacionamentoUcsCoesaAngatPorGrupoLitológico(GrupoLitologico grupoLitológico, Origem origem, IAutor autor, Correlação ucsCorr, Correlação coesaCorr, Correlação angatCorr, Correlação restrCorr)
+        public RelacionamentoUcsCoesaAngatPorGrupoLitológico(GrupoLitologico grupoLitológico, Origem origem, IAutor autor, Correlação ucsCorr, Correlação coesaCorr, Correlação angatCorr, Correlação restrCorr)
             : base(ucsCorr, coesaCorr, angatCorr, restrCorr)
         {
             GrupoLitológico = grupoLitológico;
@@ -75,7 +75,7 @@ namespace SestWeb.Domain.Entities.Cálculos.PropriedadesMecânicas.Correlações
 
         public void EndInit()
         {
-            int a = 2;
+           // int a = 2;
         }
 
         #endregion

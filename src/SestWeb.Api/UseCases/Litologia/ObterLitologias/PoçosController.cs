@@ -29,7 +29,7 @@ namespace SestWeb.Api.UseCases.Litologia.ObterLitologias
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> ObterLitologias([FromRoute]string id)
+        public async Task<IActionResult> ObterLitologias([FromRoute] string id)
         {
             var output = await _obterLitologiasUseCase.Execute(id);
             _presenter.Populate(output);

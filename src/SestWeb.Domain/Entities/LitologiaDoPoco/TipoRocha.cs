@@ -148,7 +148,7 @@ namespace SestWeb.Domain.Entities.LitologiaDoPoco
         public double Rhog { get; private set; }
 
         [BsonConstructor]
-        private TipoRocha(GrupoLitologico grupo, string mnemonico, string nome, int numero, double dtmc, double rhog)
+        public TipoRocha(GrupoLitologico grupo, string mnemonico, string nome, int numero, double dtmc, double rhog)
         {
             Grupo = grupo;
             Mnemonico = mnemonico;

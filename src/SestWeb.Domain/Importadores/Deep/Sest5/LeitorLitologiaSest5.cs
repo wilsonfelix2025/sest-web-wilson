@@ -10,7 +10,7 @@ namespace SestWeb.Domain.Importadores.Deep.Sest5
     {
         public static LitologiaDTO ObterLitologiaAdaptada(XDocument xDoc)
         {
-            PontoLitologiaDTO pontoAnterior = null;
+            //PontoLitologiaDTO pontoAnterior = null;
             var litologia = xDoc.Root.Elements("Perfis").Elements("Perfil")
                 .Select(n =>
                     new

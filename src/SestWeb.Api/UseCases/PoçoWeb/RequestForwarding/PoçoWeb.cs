@@ -20,22 +20,22 @@ namespace SestWeb.Api.UseCases.PoçoWeb.RequestForwarding
         /// <returns>Uma Task cujo resultado é um JToken, que é a resposta do request.</returns>
         private static async Task<JToken> FazRequest(HttpRequest requestOriginal, string endpointDestino, string metodo)
         {
-             //*
-             //* Quando um endpoint retorna um status de redirect, o ASP.NET remove o 
-             //* header Authorization por questões de segurança.
-             //* 
-             //* Se um request for feito para um endpoint do PoçoWeb sem a barra no final, 
-             //* será feito um redirecionamento para o endpoint real que possui uma barra
-             //* no final. Esse redirecionamento faz com que o header Authorization seja 
-             //* perdido, e portanto, torna impossível a autenticação.
-             //* 
-             //* Entretanto, em algumas URLs, é necessário passar parâmetros adicionais 
-             //* na URL, como por exemplo /files?format=tree. Nesse caso, não é razoável 
-             //* colocar uma barra no final da URL.
-             //* 
-             //* O if abaixo faz essa checagem e garante que não haverá redirecionamentos,
-             //* e que, portanto, a autenticação com o PoçoWeb será feita corretamente.
-             //*
+            //*
+            //* Quando um endpoint retorna um status de redirect, o ASP.NET remove o 
+            //* header Authorization por questões de segurança.
+            //* 
+            //* Se um request for feito para um endpoint do PoçoWeb sem a barra no final, 
+            //* será feito um redirecionamento para o endpoint real que possui uma barra
+            //* no final. Esse redirecionamento faz com que o header Authorization seja 
+            //* perdido, e portanto, torna impossível a autenticação.
+            //* 
+            //* Entretanto, em algumas URLs, é necessário passar parâmetros adicionais 
+            //* na URL, como por exemplo /files?format=tree. Nesse caso, não é razoável 
+            //* colocar uma barra no final da URL.
+            //* 
+            //* O if abaixo faz essa checagem e garante que não haverá redirecionamentos,
+            //* e que, portanto, a autenticação com o PoçoWeb será feita corretamente.
+            //*
             if (!endpointDestino.Contains("?"))
             {
                 endpointDestino += "/";
@@ -44,7 +44,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.RequestForwarding
             // Monta o objeto Request que será feito para o PoçoWeb
             string urlDestino = $"https://pocoweb.petro.intelie.net/{endpointDestino}";
             WebRequest request = WebRequest.Create(urlDestino);
-            request.Method = metodo;            
+            request.Method = metodo;
 
             // Extrai o token do request original e adiciona ao novo
             if (requestOriginal.Headers.ContainsKey("Authorization"))
@@ -98,6 +98,6 @@ namespace SestWeb.Api.UseCases.PoçoWeb.RequestForwarding
         public static async Task<JToken> Post(HttpRequest requestOriginal, string endpointDestino)
         {
             return await FazRequest(requestOriginal, endpointDestino, "POST");
-        }                        
+        }
     }
 }

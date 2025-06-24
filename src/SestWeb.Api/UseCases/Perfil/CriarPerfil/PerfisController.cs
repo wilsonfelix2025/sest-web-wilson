@@ -30,7 +30,7 @@ namespace SestWeb.Api.UseCases.Perfil.CriarPerfil
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CriarPerfil(CriarPerfilRequest criarPerfilRequest)
+        public async Task<IActionResult> CriarPerfil([FromBody] CriarPerfilRequest criarPerfilRequest)
         {
             var output = await _criarPerfilUseCase.Execute(criarPerfilRequest.IdPoço, criarPerfilRequest.Nome, criarPerfilRequest.Mnemônico);
             _presenter.Populate(output);

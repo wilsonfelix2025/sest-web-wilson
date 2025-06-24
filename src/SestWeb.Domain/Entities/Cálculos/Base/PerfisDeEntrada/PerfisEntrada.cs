@@ -10,7 +10,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Base.PerfisDeEntrada
 {
     public class PerfisEntrada : IPerfisEntrada
     {
-        private PerfisEntrada(IList<PerfilBase> perfis)
+        public PerfisEntrada(IList<PerfilBase> perfis)
         {
             Perfis = new List<PerfilBase>(perfis);
             IdPerfis = new List<string>();

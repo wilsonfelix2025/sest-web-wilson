@@ -24,7 +24,7 @@ namespace SestWeb.Api.UseCases.Trajetória.EditarTrajetória
                     ViewModel = new OkObjectResult(new { mensagem = output.Mensagem, Trajetória = output.Trajetória, output.PerfisAlterados, output.Litologias });
                     break;
                 case EditarTrajetóriaStatus.PoçoNãoEncontrado:
-                    ViewModel = new NotFoundObjectResult(new {mensagem = output.Mensagem});
+                    ViewModel = new NotFoundObjectResult(new { mensagem = output.Mensagem });
                     break;
                 case EditarTrajetóriaStatus.TrajetóriaNãoEditada:
                     ViewModel = new BadRequestObjectResult(new { mensagem = output.Mensagem });

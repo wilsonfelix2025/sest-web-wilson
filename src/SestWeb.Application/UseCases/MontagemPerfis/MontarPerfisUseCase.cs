@@ -40,7 +40,7 @@ namespace SestWeb.Application.UseCases.MontagemPerfis
                 var lito = poço.ObterLitologiaPadrão();
 
                 var perfisCorrelação = await PreencherPerfisCorrelação(input);
-                var perfis = await PreencherPerfis(input, poço.Trajetória, poço.ObterLitologiaPadrão());
+                var perfis = PreencherPerfis(input, poço.Trajetória, poço.ObterLitologiaPadrão());
                 var litologiaVazia = false;
                 var nomePoçoLitologiaVazia = "";
                 foreach (var dado in input.Lista)
@@ -144,7 +144,7 @@ namespace SestWeb.Application.UseCases.MontagemPerfis
             return lista;
         }
 
-        private async Task<List<PerfilBase>> PreencherPerfis(MontarPerfisInput inputMontagem, IConversorProfundidade trajetória, Litologia litologia)
+        private List<PerfilBase> PreencherPerfis(MontarPerfisInput inputMontagem, IConversorProfundidade trajetória, Litologia litologia)
         {
             var lista = new List<PerfilBase>();
 

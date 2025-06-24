@@ -13,7 +13,7 @@ namespace SestWeb.Domain.Entities.Correlações.ExpressãoCorrelação
 {
     public class Expressão : IExpressão
     {
-        private Expressão(string expressão, IAnalitics analitics, IVariáveis variáveis, IConstantes constantes, IPerfisSaída perfisSaída, IPerfisEntrada perfisEntrada)
+        public Expressão(string expressão, IAnalitics analitics, IVariáveis variáveis, IConstantes constantes, IPerfisSaída perfisSaída, IPerfisEntrada perfisEntrada)
         {
             Bruta = expressão;
             Normalizada = Normalizador.NormalizarExpressão(expressão);

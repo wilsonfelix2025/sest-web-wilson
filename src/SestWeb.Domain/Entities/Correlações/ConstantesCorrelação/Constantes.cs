@@ -9,7 +9,7 @@ namespace SestWeb.Domain.Entities.Correlações.ConstantesCorrelação
     public class Constantes : Variables, IConstantes
     {
         //[BsonConstructor]
-        private Constantes(string expressão) : base(expressão){ }
+        public Constantes(string expressão) : base(expressão){ }
 
         #region Methods
 

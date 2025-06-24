@@ -28,7 +28,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoPropriedadesMecânicas.ObterCor
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetAllPossibleCorrelations(ObterCorrsPossíveisRequest obterCorrsPossíveisRequest)
+        public async Task<IActionResult> GetAllPossibleCorrelations([FromBody] ObterCorrsPossíveisRequest obterCorrsPossíveisRequest)
         {
             var output = await _obterCorrelaçõesPossíveisConformeAsSelecionadasUseCase.Execute(obterCorrsPossíveisRequest.IdPoço, obterCorrsPossíveisRequest.GrupoLitológicoSelecionado, obterCorrsPossíveisRequest.CorrUcsSelecionada, obterCorrsPossíveisRequest.CorrCoesaSelecionada, obterCorrsPossíveisRequest.CorrAngatSelecionada, obterCorrsPossíveisRequest.CorrRestrSelecionada);
             _presenter.Populate(output);

@@ -10,7 +10,7 @@ namespace SestWeb.Api.UseCases.PoçoWeb.CreateOpUnit
 
         public void Populate(CreateOpUnitOutput output)
         {
-            switch(output.Status)
+            switch (output.Status)
             {
                 case CreateOpUnitStatus.OpUnitCreated:
                     ViewModel = new CreatedResult("", new { name = output.Name, status = output.Status, mensagem = output.Mensagem });

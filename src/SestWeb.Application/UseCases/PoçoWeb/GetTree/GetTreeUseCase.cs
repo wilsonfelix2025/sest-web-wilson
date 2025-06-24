@@ -10,7 +10,7 @@ using SestWeb.Domain.Entities.PoçoWeb.Well;
 
 namespace SestWeb.Application.UseCases.PoçoWeb.GetTree
 {
-    internal class GetTreeUseCase : IGetTreeUseCase
+    public class GetTreeUseCase : IGetTreeUseCase
     {
         private readonly IOpUnitReadOnlyRepository _opUnitReadOnlyRepository;
         private readonly IOilFieldReadOnlyRepository _oilFieldReadOnlyRepository;
@@ -45,7 +45,7 @@ namespace SestWeb.Application.UseCases.PoçoWeb.GetTree
                         {
                             Well well = await _wellReadOnlyRepository.GetWell(wellId);
 
-                            Node w = new Node(well.Id, well.Name, well.Url);
+                                Node w = new Node(well.Id, well.Name, well.Url);
 
                             foreach (string fileId in well.Files)
                             {

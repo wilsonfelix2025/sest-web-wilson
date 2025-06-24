@@ -253,7 +253,7 @@ namespace SestWeb.Domain.Importadores.Deep.SestTR2
             }
             catch (Exception e)
             {
-                Console.WriteLine();
+                Console.WriteLine("Erro: " + e);
             }
             
         }

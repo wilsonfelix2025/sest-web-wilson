@@ -27,7 +27,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.EditarCálculo
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> EditarCálculo(EditarCálculoTensõesInSituRequest request)
+        public async Task<IActionResult> EditarCálculo([FromBody] EditarCálculoTensõesInSituRequest request)
         {
             var input = PreencherInput(request);
 
@@ -86,7 +86,7 @@ namespace SestWeb.Api.UseCases.Cálculos.CálculoTensõesInSitu.EditarCálculo
                     break;
             }
 
-            
+
 
             if (request.ListaLot != null && request.ListaLot.Any())
             {

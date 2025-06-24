@@ -4,7 +4,7 @@
     {
       "type": "SestWeb.Infra.MongoDataAccess.Module, SestWeb.Infra",
       "properties": {
-        "ConnectionString": "mongodb://localhost:27017",
+        "ConnectionString": "mongodb://139.82.116.45:32001",
         "DatabaseName": "sest-dev"
       }
     },
@@ -14,8 +14,14 @@
         "PocoWebUrl": "https://pocoweb.petro.intelie.net/api/public/"
       }
     },
-    { "type": "SestWeb.Application.ApplicationModule, SestWeb.Application" },
-    { "type": "SestWeb.Domain.DomainModule, SestWeb.Domain" },
-    { "type": "SestWeb.Api.Module, SestWeb.Api" }
+    {
+      "type": "SestWeb.Application.ApplicationModule, SestWeb.Application"
+    },
+    {
+      "type": "SestWeb.Domain.DomainModule, SestWeb.Domain"
+    },
+    {
+      "type": "SestWeb.Api.Module, SestWeb.Api"
+    }
   ]
 }

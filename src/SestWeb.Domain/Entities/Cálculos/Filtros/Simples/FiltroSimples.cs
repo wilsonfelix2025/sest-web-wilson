@@ -20,7 +20,7 @@ namespace SestWeb.Domain.Entities.Cálculos.Filtros.Simples
         public TipoCorteEnum? TipoCorte { get; }
         public double DesvioMáximo { get; }
 
-        private FiltroSimples(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, double desvioMáximo) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
+        public FiltroSimples(string nome, GrupoCálculo grupoCálculo, IPerfisEntrada perfisEntrada, IPerfisSaída perfisSaída, Trajetória trajetória, ILitologia litologia, double? limiteInferior, double? limiteSuperior, TipoCorteEnum? tipoCorte, double desvioMáximo) : base(nome, grupoCálculo, perfisEntrada, perfisSaída, trajetória, litologia)
         {
             LimiteInferior = limiteInferior;
             LimiteSuperior = limiteSuperior;

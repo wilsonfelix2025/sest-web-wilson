@@ -10,7 +10,7 @@ namespace SestWeb.Domain.Entities.Correlações.PerfisEntradaCorrelação
 {
     public class PerfisEntrada : IPerfisEntrada //: PerfisBase, IPerfisEntrada
     {
-        private PerfisEntrada(List<string> tipos) //: base(tipos)
+        public PerfisEntrada(List<string> tipos) //: base(tipos)
         {
             Tipos = tipos.Distinct().ToList();
         }
@@ -38,7 +38,7 @@ namespace SestWeb.Domain.Entities.Correlações.PerfisEntradaCorrelação
             return new PerfisEntradaFactory(tipos => new PerfisEntrada(tipos));
         }
 
-        public new static void Map()
+        public static void Map()
         {
             if (BsonClassMap.IsClassMapRegistered(typeof(PerfisEntrada)))
                 return;

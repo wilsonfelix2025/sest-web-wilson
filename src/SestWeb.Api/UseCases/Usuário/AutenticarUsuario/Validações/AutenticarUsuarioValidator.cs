@@ -2,7 +2,7 @@
 
 namespace SestWeb.Api.UseCases.Usuário.AutenticarUsuario.Validações
 {
-    public class AutenticarUsuarioValidator :  AbstractValidator<AutenticarUsuarioRequest>
+    public class AutenticarUsuarioValidator : AbstractValidator<AutenticarUsuarioRequest>
     {
         public AutenticarUsuarioValidator()
         {

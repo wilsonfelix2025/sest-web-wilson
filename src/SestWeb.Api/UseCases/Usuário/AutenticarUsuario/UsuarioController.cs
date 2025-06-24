@@ -17,7 +17,7 @@ namespace SestWeb.Api.UseCases.Usuário.AutenticarUsuario
             _useCase = useCase;
             _presenter = presenter;
         }
-        
+
         /// <summary>
         /// Autenticar usuário.
         /// </summary>
@@ -27,7 +27,7 @@ namespace SestWeb.Api.UseCases.Usuário.AutenticarUsuario
         [HttpPost("autenticar")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> AutenticarUsuario(AutenticarUsuarioRequest request)
+        public async Task<IActionResult> AutenticarUsuario([FromBody] AutenticarUsuarioRequest request)
         {
             var output = await _useCase.Execute(request.Email, request.Senha);
             _presenter.Populate(output);
