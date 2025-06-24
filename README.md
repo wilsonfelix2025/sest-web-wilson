@@ -26,6 +26,9 @@
 
 	node -v
 	npm -v
+	
+	
+	
 
 	Saídas esperadas:
 	
